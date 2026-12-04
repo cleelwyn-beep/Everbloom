@@ -1,0 +1,6 @@
+{
+  "name": "Vườn dịu dàng",
+  "description": "Không gian riêng tư, êm dịu giúp bạn bớt dần thói quen không mong muốn, ghi nhật ký cảm xúc và vun trồng khu vườn hoa mỗi ngày.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
