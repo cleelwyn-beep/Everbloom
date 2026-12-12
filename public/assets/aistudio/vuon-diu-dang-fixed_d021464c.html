@@ -29,7 +29,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&family=Mali:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Mali:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
 /* === css/tokens.css === */
 /* ==========================================================================
@@ -81,9 +81,11 @@
   --shadow-lg: 0 24px 52px -18px rgba(56, 36, 42, 0.28);
   --overlay: rgba(45, 32, 36, 0.48);
 
-  /* Typography */
+  /* Typography — 4-tier editorial hierarchy */
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-accent: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --heading-weight: 500;
 
   /* Radii & Layout */
@@ -199,24 +201,32 @@
 :root[data-font="classic"] {
   --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-accent: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --heading-weight: 500;
 }
 
 :root[data-font="round"] {
   --font-display: "Quicksand", system-ui, sans-serif;
-  --font-body: "Quicksand", system-ui, sans-serif;
+  --font-body: "Quicksand", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-accent: "Mali", "Cormorant Garamond", Georgia, serif;
   --heading-weight: 700;
 }
 
 :root[data-font="hand"] {
   --font-display: "Mali", system-ui, sans-serif;
-  --font-body: "Mali", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", "Mali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-accent: "Mali", "Cormorant Garamond", Georgia, serif;
   --heading-weight: 600;
 }
 
 :root[data-font="mini"] {
   --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
   --heading-weight: 600;
 }
 
@@ -425,12 +435,40 @@ textarea {
   display: block;
 }
 .brand-sub {
-  font-size: 12px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 13.5px;
   color: var(--muted);
   display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Shared crisp vector defaults for all 24x24 UI icons */
+.nav-btn svg,
+.sidebar-urge-btn svg,
+.icon-btn svg,
+.header-pill-btn svg,
+.bnav-btn svg,
+.sheet-tile svg {
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+.nav-btn svg *,
+.sidebar-urge-btn svg *,
+.icon-btn svg *,
+.header-pill-btn svg *,
+.bnav-btn svg *,
+.sheet-tile svg *,
+.brand-mark svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .nav-list {
@@ -448,9 +486,9 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 9px 12px;
   border-radius: 14px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink-soft);
   text-align: left;
@@ -458,12 +496,6 @@ textarea {
 .nav-btn svg {
   width: 19px;
   height: 19px;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-  flex: none;
 }
 .nav-btn:hover {
   background: var(--bg-elevated);
@@ -504,15 +536,14 @@ textarea {
 .sidebar-urge-btn svg {
   width: 17px;
   height: 17px;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  fill: none;
+  stroke-width: 1.45;
 }
 
 .sidebar-mini-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   padding: 2px 6px;
   font-size: 12px;
   color: var(--muted);
@@ -536,11 +567,6 @@ textarea {
 .icon-btn svg {
   width: 18px;
   height: 18px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
 }
 
 /* Main Workspace */
@@ -550,7 +576,7 @@ textarea {
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: calc(var(--bottom-nav-h) + 20px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 960px) {
@@ -584,12 +610,13 @@ textarea {
 }
 
 .header-kicker {
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 2px;
-  font-weight: 600;
+  margin: 0 0 3px;
+  font-weight: 500;
 }
 
 .page-header h1 {
@@ -604,6 +631,7 @@ textarea {
 
 .page-header h1 em {
   color: var(--accent);
+  font-family: var(--font-accent);
   font-style: italic;
   cursor: pointer;
   border-bottom: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
@@ -615,7 +643,10 @@ textarea {
 
 .header-sub {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -645,9 +676,7 @@ textarea {
 .header-pill-btn svg {
   width: 15px;
   height: 15px;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
+  stroke-width: 1.45;
 }
 @media (max-width: 479px) {
   .header-pill-btn span {
@@ -668,9 +697,10 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 .lang-toggle:hover {
@@ -793,7 +823,10 @@ textarea {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 35;
+  width: 100%;
+  min-height: var(--bottom-nav-h);
+  z-index: 40;
+  transform: translateZ(0);
   background: color-mix(in srgb, var(--card) 94%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -829,11 +862,6 @@ textarea {
 .bnav-btn svg {
   width: 20px;
   height: 20px;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
 }
 .bnav-btn.active {
   color: var(--accent);
@@ -841,7 +869,7 @@ textarea {
   font-weight: 600;
 }
 
-/* Hide extra 2 nav items on narrow phones, show "More" button instead */
+/* Hide extra 2 nav items on narrow phones; keep "More" sheet accessible on phone & tablet (<960px) */
 .bnav-tablet-only {
   display: none;
 }
@@ -852,9 +880,6 @@ textarea {
   .bnav-tablet-only {
     display: flex;
   }
-  .bnav-more-btn {
-    display: none;
-  }
 }
 
 /* Mobile "More" Drawer Sheet */
@@ -862,7 +887,7 @@ textarea {
   position: fixed;
   inset: 0;
   background: var(--overlay);
-  z-index: 50;
+  z-index: 60;
   display: none;
   align-items: flex-end;
   justify-content: center;
@@ -876,6 +901,8 @@ textarea {
 .mobile-sheet {
   width: 100%;
   max-width: 520px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   background: var(--card);
   border-radius: 24px 24px 0 0;
   border-top: 1px solid var(--line);
@@ -916,9 +943,6 @@ textarea {
 .sheet-tile svg {
   width: 22px;
   height: 22px;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  fill: none;
 }
 
 @keyframes fadeIn {
@@ -960,12 +984,13 @@ textarea {
 }
 
 .card-title {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .card-heading {
@@ -992,9 +1017,18 @@ textarea {
   color: var(--accent);
   border-radius: var(--r-pill);
   padding: 4px 11px;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
   white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .badge {
+    white-space: normal;
+    line-height: 1.35;
+  }
 }
 .badge.sage {
   background: var(--sage-tint);
@@ -1146,6 +1180,11 @@ textarea {
   border-radius: 16px;
   padding: 14px 8px;
   text-align: center;
+  transition: transform 0.2s var(--ease-soft), border-color 0.2s ease;
+}
+.stat-box:hover {
+  border-color: var(--accent-soft);
+  transform: translateY(-1px);
 }
 .stat-box.accent {
   background: var(--accent-tint);
@@ -1153,17 +1192,19 @@ textarea {
 }
 .stat-box b {
   display: block;
-  font-family: var(--font-display);
-  font-weight: var(--heading-weight);
-  font-size: 28px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 .stat-box span {
   display: block;
   font-size: 12px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .goal-progress-wrap {
@@ -1183,7 +1224,10 @@ textarea {
 }
 .goal-progress-head strong {
   color: var(--sage);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .progress-track {
   height: 7px;
@@ -1225,7 +1269,8 @@ textarea {
   padding: 8px 12px;
   background: var(--bg);
   border-radius: 12px;
-  font-size: 13.5px;
+  font-family: var(--font-accent);
+  font-size: 16px;
   font-style: italic;
   color: var(--ink);
   text-align: center;
@@ -1299,13 +1344,14 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
+  cursor: pointer;
 }
 .ms-node i {
   width: 40px;
   height: 40px;
   border-radius: 50%;
   background: var(--card);
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
   display: grid;
   place-items: center;
   font-style: normal;
@@ -1317,7 +1363,9 @@ textarea {
 .ms-node span {
   position: absolute;
   top: 46px;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1489,8 +1537,9 @@ textarea {
 }
 .letter-paper p {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-family: var(--font-accent);
+  font-size: 17px;
+  line-height: 1.65;
   font-style: italic;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -1914,6 +1963,26 @@ textarea {
   border-color: var(--accent);
   color: var(--accent);
 }
+.cal-month-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-select {
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.3;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  cursor: pointer;
+}
+.cal-year-select {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
 
 .cal-summary-grid {
   display: grid;
@@ -1933,8 +2002,10 @@ textarea {
   padding: 10px 12px;
 }
 .cal-sum-box b {
-  font-family: var(--font-display);
-  font-size: 22px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 21px;
   color: var(--accent);
   display: block;
   line-height: 1.2;
@@ -1960,8 +2031,9 @@ textarea {
 }
 .cal-dow {
   text-align: center;
-  font-size: 11.5px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
   padding-bottom: 4px;
 }
@@ -2120,6 +2192,11 @@ textarea {
   border-radius: 18px;
   padding: 16px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease-soft), border-color 0.2s ease;
+}
+.kpi-card:hover {
+  border-color: var(--accent-soft);
+  transform: translateY(-1px);
 }
 .kpi-card small {
   display: block;
@@ -2128,34 +2205,178 @@ textarea {
   margin-bottom: 4px;
 }
 .kpi-card strong {
-  font-family: var(--font-display);
-  font-weight: var(--heading-weight);
-  font-size: 28px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
   line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ink);
   display: block;
 }
 .kpi-card span {
   display: block;
-  margin-top: 4px;
+  margin-top: 5px;
   font-size: 12px;
   color: var(--sage);
 }
 
 .chart-wrap {
+  position: relative;
   width: 100%;
-  overflow-x: auto;
+  overflow: visible;
 }
 .chart-svg {
   width: 100%;
   height: auto;
   display: block;
+  overflow: visible;
 }
+.chart-svg line,
+.chart-svg path,
+.chart-svg polygon,
+.chart-svg circle,
+.chart-svg rect {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart-svg text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.chart-svg .chart-axis-lbl {
+  font-family: var(--font-body);
+}
+.chart-bar-rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.45s var(--ease-soft);
+}
+.chart-hit {
+  cursor: pointer;
+  outline: none;
+}
+.chart-hit:hover .chart-bar-rect,
+.chart-hit:focus-visible .chart-bar-rect,
+.chart-hit.active .chart-bar-rect {
+  filter: brightness(1.07);
+}
+.chart-dot {
+  transition: r 0.18s var(--ease-soft), stroke-width 0.18s ease, fill 0.18s ease;
+}
+.chart-hit:hover .chart-dot,
+.chart-hit:focus-visible .chart-dot,
+.chart-hit.active .chart-dot {
+  fill: var(--accent);
+}
+.chart-trend-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 0;
+  animation: chartStrokeDraw 0.7s var(--ease-soft);
+}
+.chart-radar-poly {
+  transition: all 0.55s var(--ease-soft);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarBloom 0.55s var(--ease-soft);
+}
+@keyframes chartStrokeDraw {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+@keyframes radarBloom {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating Interactive Chart & Stat Tooltip (Hover + Tap) */
+.chart-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 110;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition: opacity 0.16s ease, transform 0.16s var(--ease-soft);
+  background: var(--ink);
+  color: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent-soft) 35%, transparent);
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: min(260px, calc(100vw - 24px));
+  box-shadow: var(--shadow-md);
+}
+.chart-tooltip.on {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.chart-tooltip strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1px;
+}
+.chart-tooltip span {
+  display: block;
+  opacity: 0.9;
+}
+
+.radar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+@media (min-width: 560px) {
+  .radar-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+.radar-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.radar-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.radar-legend-row:hover,
+.radar-legend-row:focus-visible {
+  border-color: var(--accent-soft);
+  background: var(--accent-tint);
+}
+.radar-legend-row strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
 .chart-empty {
-  padding: 28px 16px;
+  padding: 26px 16px;
   text-align: center;
   color: var(--muted);
-  font-size: 13.5px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 16px;
   background: var(--bg);
   border-radius: 14px;
   border: 1px dashed var(--line-strong);
@@ -2170,14 +2391,32 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 3px 4px;
+  margin: -3px -4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.bar-row:hover,
+.bar-row:focus-visible {
+  background: color-mix(in srgb, var(--accent-tint) 45%, transparent);
 }
 .bar-row-head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 13px;
 }
+.bar-row-head strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
 .bar-row-track {
-  height: 9px;
+  height: 8px;
   border-radius: 99px;
   background: var(--bg-elevated);
   overflow: hidden;
@@ -2186,7 +2425,7 @@ textarea {
   height: 100%;
   border-radius: 99px;
   background: var(--accent);
-  transition: width 0.5s var(--ease-soft);
+  transition: width 0.55s var(--ease-soft);
 }
 .bar-row-fill.sage { background: var(--sage); }
 .bar-row-fill.lavender { background: var(--lavender); }
@@ -2197,12 +2436,12 @@ textarea {
 
 .mood-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
-@media (min-width: 560px) {
+@media (min-width: 440px) {
   .mood-grid {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 .mood-btn {
@@ -2633,7 +2872,9 @@ textarea {
   color: var(--accent);
 }
 .char-count {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   text-align: right;
   margin-top: 4px;
@@ -2641,11 +2882,12 @@ textarea {
 .modal-lbl {
   display: block;
   text-align: left;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 500;
   margin: 14px 0 6px;
 }
 .why-remind {
@@ -2659,7 +2901,8 @@ textarea {
 }
 .why-remind small {
   display: block;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
@@ -2667,6 +2910,8 @@ textarea {
   margin-bottom: 2px;
 }
 .why-remind q {
+  font-family: var(--font-accent);
+  font-size: 16.5px;
   font-style: italic;
   color: var(--ink);
 }
@@ -2686,7 +2931,8 @@ textarea {
 }
 .ring circle {
   fill: none;
-  stroke-width: 6;
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
 }
 .ring .track {
   stroke: var(--accent-tint);
@@ -2694,16 +2940,19 @@ textarea {
 .ring .prog {
   stroke: var(--accent);
   stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-dasharray: 276.46;
-  transition: stroke-dashoffset 1s linear;
+  transition: stroke-dashoffset 0.28s linear;
 }
 .ring span {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-size: 36px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
   color: var(--accent);
 }
 @keyframes breathe {
@@ -2716,8 +2965,9 @@ textarea {
   border-radius: 18px;
   padding: 18px 16px;
   margin: 14px 0 6px;
-  font-size: 15px;
-  line-height: 1.7;
+  font-family: var(--font-accent);
+  font-size: 18px;
+  line-height: 1.65;
   font-style: italic;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -2792,11 +3042,12 @@ textarea {
    Comfort Corner, Letter to Future Me, Greenhouse, Flower Shop & Reflections
    ========================================================================== */
 
-/* Sidebar Group Labels & Balanced Spacing for Expanded Navigation */
+/* Sidebar Group Labels */
 .nav-group-label {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   padding: 10px 14px 3px;
@@ -2805,38 +3056,11 @@ textarea {
 .nav-group-label:first-child {
   padding-top: 2px;
 }
-.sidebar .nav-btn {
-  padding: 9px 12px;
-  font-size: 14px;
-}
-
-/* Keep "More" sheet accessible on both phone and tablet (<960px) */
-@media (min-width: 600px) and (max-width: 959px) {
-  .bnav-more-btn {
-    display: flex;
-  }
-}
-.mobile-sheet-ov {
-  z-index: 60;
-}
-.mobile-sheet {
-  max-height: calc(100dvh - 48px);
-  overflow-y: auto;
-}
 #moodStatTop {
+  font-family: var(--font-display);
   font-size: 18px;
   line-height: 1.35;
   padding-top: 4px;
-}
-
-/* Adjust Journal & Mood 8-item grid cleanly */
-.mood-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-@media (min-width: 440px) {
-  .mood-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 /* Local Privacy Strip */
@@ -3253,8 +3477,10 @@ textarea {
   text-align: center;
 }
 .breath-sec {
-  font-family: var(--font-display);
-  font-size: 34px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
   line-height: 1.1;
   color: var(--accent);
 }
@@ -3268,7 +3494,9 @@ textarea {
   min-height: 22px;
 }
 .breath-cycles {
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
@@ -3326,9 +3554,10 @@ textarea {
   text-align: center;
 }
 .affirmation-quote {
-  font-family: var(--font-display);
-  font-size: clamp(17px, 2.4vw, 20px);
-  line-height: 1.55;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(20px, 2.8vw, 24px);
+  line-height: 1.5;
   color: var(--ink);
   margin: 0;
 }
@@ -3795,7 +4024,7 @@ textarea {
 }
 
 
-/* SVG Emoji Replacement */
+/* SVG Emoji Replacement & Botanical Vector Crispness */
 svg.em-svg {
   display: inline-block;
   width: 1.15em;
@@ -3805,6 +4034,24 @@ svg.em-svg {
   overflow: visible;
   stroke: none;
   fill: none;
+}
+svg.em-svg *,
+.plot svg *,
+.flower-inspector-svg svg *,
+.garden-decor-item svg *,
+.decor-card svg *,
+.history-item svg *,
+.gh-featured-pot svg *,
+.gh-pot-svg svg *,
+.enc-card-art svg *,
+.shop-thumb svg *,
+.mood-weather-svg svg *,
+.mood-entry-icon svg *,
+.jar-svg-btn svg *,
+.memory-sticker svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .icon-btn svg.em-svg {
   width: 18px;
@@ -3831,6 +4078,24 @@ svg.em-svg {
   vertical-align: middle;
 }
 
+/* Archival & Technical Typography Polish */
+.stationery-body,
+.memory-note-text,
+.mood-entry-note,
+.day-detail-quote {
+  font-family: var(--font-accent);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.cal-day,
+.mood-cal-day .mc-num,
+.itag,
+.ttag,
+.sublbl span:last-child {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
   </style>
 </head>
 <body>
@@ -3842,7 +4107,7 @@ svg.em-svg {
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
-            <path d="M16 28V16" stroke="var(--sage)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 28V16" stroke="var(--sage)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
             <path d="M16 23C11.5 22 9.5 18.5 10.5 15.5C13.5 16 15.5 18.5 16 22Z" fill="var(--sage-soft)"/>
             <path d="M10.5 13C10.5 19.5 21.5 19.5 21.5 13L19.5 6.5L16 10.5L12.5 6.5Z" fill="var(--accent)"/>
           </svg>
@@ -3934,9 +4199,6 @@ svg.em-svg {
         </button>
         <div class="sidebar-mini-row">
           <span data-i18n="app.privacyFoot">Lưu riêng tư cục bộ 🤍</span>
-          <button type="button" class="icon-btn" data-quick-theme aria-label="Chuyển sang giao diện tối">
-            <span data-theme-icon aria-hidden="true">🌙</span>
-          </button>
         </div>
       </div>
     </aside>
@@ -4161,11 +4423,14 @@ svg.em-svg {
               <div class="cal-toolbar">
                 <div class="cal-nav">
                   <button type="button" id="calPrev" data-i18n-attr="aria-label:cal.prevMonth" aria-label="Tháng trước">‹</button>
-                  <b id="calTitle">Tháng</b>
+                  <b id="calTitle"></b>
                   <button type="button" id="calNext" data-i18n-attr="aria-label:cal.nextMonth" aria-label="Tháng sau">›</button>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                  <input type="month" id="calMonthPicker" data-i18n-attr="aria-label:cal.pickMonth" aria-label="Chọn tháng và năm" style="padding:6px 10px;font-size:13px">
+                  <div class="cal-month-picker" id="calMonthPicker" role="group" data-i18n-attr="aria-label:cal.pickMonth" aria-label="Chọn tháng và năm">
+                    <select id="calMonthSelect" class="cal-select" data-i18n-attr="aria-label:cal.pickMonth" aria-label="Chọn tháng"></select>
+                    <select id="calYearSelect" class="cal-select cal-year-select" data-i18n-attr="aria-label:cal.pickMonth" aria-label="Chọn năm"></select>
+                  </div>
                   <button type="button" class="btn ghost sm" id="calTodayBtn" data-i18n="cal.today">Hôm nay</button>
                 </div>
               </div>
@@ -4298,6 +4563,20 @@ svg.em-svg {
                 <div class="bar-list" id="chartReasons"></div>
               </article>
             </div>
+
+            <article class="card" style="margin-top:16px">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="an.radarTitle">Nhịp cân bằng khu vườn</h2>
+                  <p class="section-desc" data-i18n="an.radarSub" style="margin-top:3px">6 chiều chăm sóc bản thân được tính trực tiếp từ nhật ký, cảm xúc và dữ liệu hiện tại của bạn.</p>
+                </div>
+                <span class="badge sage" id="radarAvgBadge">0%</span>
+              </div>
+              <div class="radar-layout">
+                <div class="chart-wrap" id="chartRadar"></div>
+                <div class="radar-legend" id="radarLegend"></div>
+              </div>
+            </article>
           </div>
 
           <!-- Sub-tab 2: Monthly Reflection -->
@@ -5513,6 +5792,9 @@ svg.em-svg {
     <button type="button" id="toastB" hidden></button>
   </div>
 
+  <!-- Interactive Chart & Stat Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+
   <!-- Standalone Bundled Scripts (works offline via file://) -->
   <script>
 /* === js/emoji-svg.js === */
@@ -5522,83 +5804,83 @@ svg.em-svg {
   var CNN = global.CNN = global.CNN || {};
 
   var ICONS = {
-    '🌷': '<path d="M12 21v-8" stroke="#62886E" stroke-width="1.9" stroke-linecap="round"/><path d="M12 18c-3.5-.8-5.5-3.2-4.8-5.4 2.5.4 4.2 2 4.8 4.4z" fill="#A5C4AE"/><path d="M12 19c3.4-.8 5.4-3 4.8-5.2-2.4.5-4.1 2-4.8 4.2z" fill="#62886E"/><path d="M7 9.5C7 14 17 14 17 9.5 17 6.2 15 3.8 12 2.8 9 3.8 7 6.2 7 9.5z" fill="#E8A9B8"/><path d="M7.6 10C7.6 13.8 16.4 13.8 16.4 10L15 4.8 12 7.5 9 4.8z" fill="#C76D85"/><path d="M12 3.2c-1.5 2.4-1.6 5.6 0 8.2 1.6-2.6 1.5-5.8 0-8.2z" fill="#F8E8EC" fill-opacity="0.72"/>',
+    '🌷': '<path d="M12 21v-8" stroke="#62886E" stroke-width="1.4" stroke-linecap="round"/><path d="M12 18c-3.5-.8-5.5-3.2-4.8-5.4 2.5.4 4.2 2 4.8 4.4z" fill="#A5C4AE"/><path d="M12 19c3.4-.8 5.4-3 4.8-5.2-2.4.5-4.1 2-4.8 4.2z" fill="#62886E"/><path d="M7 9.5C7 14 17 14 17 9.5 17 6.2 15 3.8 12 2.8 9 3.8 7 6.2 7 9.5z" fill="#E8A9B8"/><path d="M7.6 10C7.6 13.8 16.4 13.8 16.4 10L15 4.8 12 7.5 9 4.8z" fill="#C76D85"/><path d="M12 3.2c-1.5 2.4-1.6 5.6 0 8.2 1.6-2.6 1.5-5.8 0-8.2z" fill="#F8E8EC" fill-opacity="0.72"/>',
     '🌸': '<g fill="#E8A9B8" stroke="#C76D85" stroke-width="0.9"><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8"/><ellipse cx="17.5" cy="10.2" rx="2.7" ry="3.8" transform="rotate(72 17.5 10.2)"/><ellipse cx="15.4" cy="16.7" rx="2.7" ry="3.8" transform="rotate(144 15.4 16.7)"/><ellipse cx="8.6" cy="16.7" rx="2.7" ry="3.8" transform="rotate(216 8.6 16.7)"/><ellipse cx="6.5" cy="10.2" rx="2.7" ry="3.8" transform="rotate(288 6.5 10.2)"/></g><circle cx="12" cy="12" r="2.7" fill="#F6D28B" stroke="#C79647" stroke-width="0.9"/><circle cx="12" cy="12" r="1" fill="#C76D85"/>',
-    '🌿': '<path d="M5 20C8.5 14 13.5 9.5 19.5 4.5" stroke="#62886E" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 14.5C7 13.5 5.5 10.8 6.2 8.2c2.8.2 4.8 2 4.3 6.3z" fill="#A5C4AE"/><path d="M14.5 10.5C11.2 9.4 10 6.8 11 4.4c2.6.3 4.3 2.1 3.5 6.1z" fill="#62886E"/><path d="M11.5 14c3.3 1.2 5.9.1 7.2-2.2-2.6-.9-5.2-.1-7.2 2.2z" fill="#62886E"/><path d="M15.2 9.8c2.9.8 5.1-.2 6.1-2.3-2.3-.7-4.4 0-6.1 2.3z" fill="#A5C4AE"/>',
-    '🌱': '<path d="M12 20v-9" stroke="#62886E" stroke-width="1.9" stroke-linecap="round"/><path d="M7.5 20.5h9" stroke="#B56B52" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13.2C8.2 13 5.2 10.2 5.5 6.8 9.2 6.6 11.8 9.2 12 13.2z" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/><path d="M12 12.2c3.8-.2 6.8-3 6.5-6.4-3.7-.2-6.3 2.4-6.5 6.4z" fill="#62886E"/>',
-    '🤍': '<path d="M12 20.2s-7.4-4.7-8.8-9C2.1 7.8 4.4 4.6 7.8 4.6c1.9 0 3.4 1 4.2 2.4.8-1.4 2.3-2.4 4.2-2.4 3.4 0 5.7 3.2 4.6 6.6-1.4 4.3-8.8 9-8.8 9z" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.6" stroke-linejoin="round"/>',
+    '🌿': '<path d="M5 20C8.5 14 13.5 9.5 19.5 4.5" stroke="#62886E" stroke-width="1.4" stroke-linecap="round"/><path d="M10.5 14.5C7 13.5 5.5 10.8 6.2 8.2c2.8.2 4.8 2 4.3 6.3z" fill="#A5C4AE"/><path d="M14.5 10.5C11.2 9.4 10 6.8 11 4.4c2.6.3 4.3 2.1 3.5 6.1z" fill="#62886E"/><path d="M11.5 14c3.3 1.2 5.9.1 7.2-2.2-2.6-.9-5.2-.1-7.2 2.2z" fill="#62886E"/><path d="M15.2 9.8c2.9.8 5.1-.2 6.1-2.3-2.3-.7-4.4 0-6.1 2.3z" fill="#A5C4AE"/>',
+    '🌱': '<path d="M12 20v-9" stroke="#62886E" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 20.5h9" stroke="#B56B52" stroke-width="1.4" stroke-linecap="round"/><path d="M12 13.2C8.2 13 5.2 10.2 5.5 6.8 9.2 6.6 11.8 9.2 12 13.2z" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/><path d="M12 12.2c3.8-.2 6.8-3 6.5-6.4-3.7-.2-6.3 2.4-6.5 6.4z" fill="#62886E"/>',
+    '🤍': '<path d="M12 20.2s-7.4-4.7-8.8-9C2.1 7.8 4.4 4.6 7.8 4.6c1.9 0 3.4 1 4.2 2.4.8-1.4 2.3-2.4 4.2-2.4 3.4 0 5.7 3.2 4.6 6.6-1.4 4.3-8.8 9-8.8 9z" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/>',
     '✨': '<path d="M12 2.5l1.7 5.3 5.3 1.7-5.3 1.7-1.7 5.3-1.7-5.3-5.3-1.7 5.3-1.7z" fill="#F6D28B" stroke="#C79647" stroke-width="1.1" stroke-linejoin="round"/><path d="M18.5 14.5l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8z" fill="#E8A9B8"/><path d="M5.5 15.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#A5C4AE"/>',
-    '🪶': '<path d="M20 4C14 4 8.5 8 6.5 14.5L4 20l5.5-2.5C15.5 15.5 19.5 10.5 20 4z" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.2 19.8L17.5 6.5" stroke="#8C6E63" stroke-width="1.5" stroke-linecap="round"/><path d="M10.5 13.5l3.2-.5M13 11l3-.4M8.5 15.8l2.8-.2" stroke="#B56B52" stroke-width="1.2" stroke-linecap="round"/>',
-    '💌': '<rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.5"/><path d="M3.8 6.8L12 12.6l8.2-5.8" stroke="#C76D85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.6s-2.4-1.6-2.8-3c-.3-1.1.5-2.1 1.6-2.1.6 0 1 .3 1.2.8.2-.5.6-.8 1.2-.8 1.1 0 1.9 1 1.6 2.1-.4 1.4-2.8 3-2.8 3z" fill="#C76D85"/>',
-    '🌙': '<path d="M18.5 14.8A7.6 7.6 0 0 1 9.2 5.5a7.7 7.7 0 1 0 9.3 9.3z" fill="#F6D28B" stroke="#C79647" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="6.5" r="1.1" fill="#E8A9B8"/>',
-    '🫙': '<rect x="8" y="3.2" width="8" height="2.6" rx="1.2" fill="#E3C0A8" stroke="#B56B52" stroke-width="1.3"/><path d="M8.5 5.8h7l1.6 2.7c.4.7.6 1.5.6 2.3v6.8a3.2 3.2 0 0 1-3.2 3.2h-5A3.2 3.2 0 0 1 6.3 17.6v-6.8c0-.8.2-1.6.6-2.3l1.6-2.7z" fill="#F6EFE6" stroke="#6488A3" stroke-width="1.5"/><path d="M9.5 13.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#F6D28B"/><circle cx="14.5" cy="12" r="1.4" fill="#E8A9B8"/><circle cx="13.5" cy="17.2" r="1.2" fill="#A5C4AE"/>',
-    '🪴': '<path d="M7.2 13.5h9.6l-1.3 6.8a1.4 1.4 0 0 1-1.4 1.2H9.9a1.4 1.4 0 0 1-1.4-1.2l-1.3-6.8z" fill="#C98A73" stroke="#9B5E4A" stroke-width="1.3" stroke-linejoin="round"/><rect x="6.2" y="11.8" width="11.6" height="2.2" rx="1" fill="#D99B84" stroke="#9B5E4A" stroke-width="1.2"/><path d="M12 11.8V6.2" stroke="#62886E" stroke-width="1.6" stroke-linecap="round"/><path d="M12 9.5C8.5 9.2 6.8 6.8 7.5 4.2c2.8.2 4.5 2.2 4.5 5.3z" fill="#A5C4AE"/><path d="M12 8.6c3.4-.3 5.2-2.6 4.5-5.2-2.8.2-4.5 2.2-4.5 5.2z" fill="#62886E"/>',
-    '🔒': '<rect x="5" y="10.5" width="14" height="10" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor"/>',
-    '✉': '<rect x="3" y="5.5" width="18" height="13" rx="2.4" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.5"/><path d="M3.8 6.8L12 13l8.2-6.2" stroke="#B56B52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    '🧭': '<circle cx="12" cy="12" r="8.8" fill="#FAF6F0" stroke="#62886E" stroke-width="1.6"/><polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="#C76D85"/><polygon points="15.8,8.2 13.4,13.4 10.6,10.6" fill="#E8A9B8"/><circle cx="12" cy="12" r="1.2" fill="#FAF6F0"/>',
-    '🎲': '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.6"/><circle cx="8.5" cy="8.5" r="1.3" fill="#7F6FA1"/><circle cx="15.5" cy="8.5" r="1.3" fill="#7F6FA1"/><circle cx="12" cy="12" r="1.3" fill="#C76D85"/><circle cx="8.5" cy="15.5" r="1.3" fill="#7F6FA1"/><circle cx="15.5" cy="15.5" r="1.3" fill="#7F6FA1"/>',
+    '🪶': '<path d="M20 4C14 4 8.5 8 6.5 14.5L4 20l5.5-2.5C15.5 15.5 19.5 10.5 20 4z" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.2 19.8L17.5 6.5" stroke="#8C6E63" stroke-width="1.25" stroke-linecap="round"/><path d="M10.5 13.5l3.2-.5M13 11l3-.4M8.5 15.8l2.8-.2" stroke="#B56B52" stroke-width="1.2" stroke-linecap="round"/>',
+    '💌': '<rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.25"/><path d="M3.8 6.8L12 12.6l8.2-5.8" stroke="#C76D85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.6s-2.4-1.6-2.8-3c-.3-1.1.5-2.1 1.6-2.1.6 0 1 .3 1.2.8.2-.5.6-.8 1.2-.8 1.1 0 1.9 1 1.6 2.1-.4 1.4-2.8 3-2.8 3z" fill="#C76D85"/>',
+    '🌙': '<path d="M18.5 14.8A7.6 7.6 0 0 1 9.2 5.5a7.7 7.7 0 1 0 9.3 9.3z" fill="#F6D28B" stroke="#C79647" stroke-width="1.25" stroke-linejoin="round"/><circle cx="16.5" cy="6.5" r="1.1" fill="#E8A9B8"/>',
+    '🫙': '<rect x="8" y="3.2" width="8" height="2.6" rx="1.2" fill="#E3C0A8" stroke="#B56B52" stroke-width="1.3"/><path d="M8.5 5.8h7l1.6 2.7c.4.7.6 1.5.6 2.3v6.8a3.2 3.2 0 0 1-3.2 3.2h-5A3.2 3.2 0 0 1 6.3 17.6v-6.8c0-.8.2-1.6.6-2.3l1.6-2.7z" fill="#F6EFE6" stroke="#6488A3" stroke-width="1.25"/><path d="M9.5 13.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#F6D28B"/><circle cx="14.5" cy="12" r="1.4" fill="#E8A9B8"/><circle cx="13.5" cy="17.2" r="1.2" fill="#A5C4AE"/>',
+    '🪴': '<path d="M7.2 13.5h9.6l-1.3 6.8a1.4 1.4 0 0 1-1.4 1.2H9.9a1.4 1.4 0 0 1-1.4-1.2l-1.3-6.8z" fill="#C98A73" stroke="#9B5E4A" stroke-width="1.3" stroke-linejoin="round"/><rect x="6.2" y="11.8" width="11.6" height="2.2" rx="1" fill="#D99B84" stroke="#9B5E4A" stroke-width="1.2"/><path d="M12 11.8V6.2" stroke="#62886E" stroke-width="1.3" stroke-linecap="round"/><path d="M12 9.5C8.5 9.2 6.8 6.8 7.5 4.2c2.8.2 4.5 2.2 4.5 5.3z" fill="#A5C4AE"/><path d="M12 8.6c3.4-.3 5.2-2.6 4.5-5.2-2.8.2-4.5 2.2-4.5 5.2z" fill="#62886E"/>',
+    '🔒': '<rect x="5" y="10.5" width="14" height="10" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor"/>',
+    '✉': '<rect x="3" y="5.5" width="18" height="13" rx="2.4" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.25"/><path d="M3.8 6.8L12 13l8.2-6.2" stroke="#B56B52" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>',
+    '🧭': '<circle cx="12" cy="12" r="8.8" fill="#FAF6F0" stroke="#62886E" stroke-width="1.3"/><polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="#C76D85"/><polygon points="15.8,8.2 13.4,13.4 10.6,10.6" fill="#E8A9B8"/><circle cx="12" cy="12" r="1.2" fill="#FAF6F0"/>',
+    '🎲': '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.3"/><circle cx="8.5" cy="8.5" r="1.3" fill="#7F6FA1"/><circle cx="15.5" cy="8.5" r="1.3" fill="#7F6FA1"/><circle cx="12" cy="12" r="1.3" fill="#C76D85"/><circle cx="8.5" cy="15.5" r="1.3" fill="#7F6FA1"/><circle cx="15.5" cy="15.5" r="1.3" fill="#7F6FA1"/>',
     '🎨': '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2.5-.9 2.5-2 0-.6-.2-1.1-.5-1.5-.3-.4-.4-.9-.1-1.3.3-.4.9-.5 1.5-.5h1.6a4 4 0 0 0 3.5-4.1A8.3 8.3 0 0 0 12 3.5z" fill="#F3E5D4" stroke="#B56B52" stroke-width="1.4"/><circle cx="8.2" cy="10.2" r="1.3" fill="#C76D85"/><circle cx="11.5" cy="7.5" r="1.3" fill="#F6D28B"/><circle cx="15.5" cy="9.2" r="1.3" fill="#62886E"/><circle cx="8.5" cy="14.5" r="1.3" fill="#6488A3"/>',
-    '🌤': '<circle cx="14.8" cy="8.8" r="3.8" fill="#F6D28B" stroke="#C79647" stroke-width="1.2"/><path d="M14.8 3.2v1.2M19.8 8.8h1.2M18.4 5.2l.8-.8M11.2 5.2l-.8-.8" stroke="#C79647" stroke-width="1.3" stroke-linecap="round"/><path d="M7.5 18.5h8.8a3.2 3.2 0 0 0 .3-6.4 4.5 4.5 0 0 0-8.6-1.1 3.6 3.6 0 0 0-.5 7.5z" fill="#FAF6F0" stroke="#8CA8BE" stroke-width="1.5" stroke-linejoin="round"/>',
+    '🌤': '<circle cx="14.8" cy="8.8" r="3.8" fill="#F6D28B" stroke="#C79647" stroke-width="1.2"/><path d="M14.8 3.2v1.2M19.8 8.8h1.2M18.4 5.2l.8-.8M11.2 5.2l-.8-.8" stroke="#C79647" stroke-width="1.3" stroke-linecap="round"/><path d="M7.5 18.5h8.8a3.2 3.2 0 0 0 .3-6.4 4.5 4.5 0 0 0-8.6-1.1 3.6 3.6 0 0 0-.5 7.5z" fill="#FAF6F0" stroke="#8CA8BE" stroke-width="1.25" stroke-linejoin="round"/>',
     '🍃': '<path d="M4.5 15.5C6 9 11.5 5 19 5c-.5 7-4.5 12-11.5 12-1.2 0-2.2-.6-3-1.5z" fill="#A5C4AE" stroke="#62886E" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 15.5C9.5 12.5 13.5 9.8 18 6" stroke="#62886E" stroke-width="1.4" stroke-linecap="round"/><path d="M14.5 17.5c1.8.8 4 .3 5.2-1.2" stroke="#A5C4AE" stroke-width="1.4" stroke-linecap="round"/>',
-    '📖': '<path d="M3.5 6.2c2.8-.6 6.2-.2 8.5 1.8 2.3-2 5.7-2.4 8.5-1.8v11.6c-2.8-.6-6.2-.1-8.5 1.8-2.3-1.9-5.7-2.4-8.5-1.8V6.2z" fill="#FAF6F0" stroke="#8C6E63" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8v11.5" stroke="#8C6E63" stroke-width="1.4"/><path d="M6 10h3.5M6 13h3.5M14.5 10H18M14.5 13H18" stroke="#C7A697" stroke-width="1.2" stroke-linecap="round"/>',
+    '📖': '<path d="M3.5 6.2c2.8-.6 6.2-.2 8.5 1.8 2.3-2 5.7-2.4 8.5-1.8v11.6c-2.8-.6-6.2-.1-8.5 1.8-2.3-1.9-5.7-2.4-8.5-1.8V6.2z" fill="#FAF6F0" stroke="#8C6E63" stroke-width="1.25" stroke-linejoin="round"/><path d="M12 8v11.5" stroke="#8C6E63" stroke-width="1.4"/><path d="M6 10h3.5M6 13h3.5M14.5 10H18M14.5 13H18" stroke="#C7A697" stroke-width="1.2" stroke-linecap="round"/>',
     '⭐': '<path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z" fill="#F6D28B" stroke="#C79647" stroke-width="1.4" stroke-linejoin="round"/>',
-    '🍵': '<path d="M5 10.5h12v4a6 6 0 0 1-12 0v-4z" fill="#D6E7DB" stroke="#62886E" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 11.8h1.6a2 2 0 0 1 0 4H16.8" stroke="#62886E" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="11" cy="10.5" rx="6" ry="1.8" fill="#8FB29A" stroke="#62886E" stroke-width="1.3"/><path d="M9 6.8c-.4-1 .4-1.8 0-2.8M12.5 6.8c-.4-1 .4-1.8 0-2.8" stroke="#A5C4AE" stroke-width="1.4" stroke-linecap="round"/>',
-    '🗓': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.8" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.5"/><path d="M3.5 9.5h17" stroke="#C76D85" stroke-width="1.4"/><path d="M8 3.2v3M16 3.2v3" stroke="#C76D85" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="13.5" r="1.2" fill="#A5C4AE"/><circle cx="12" cy="13.5" r="1.2" fill="#E8A9B8"/><circle cx="15.5" cy="13.5" r="1.2" fill="#A5C4AE"/><circle cx="8.5" cy="17" r="1.2" fill="#E8A9B8"/><circle cx="12" cy="17" r="1.2" fill="#62886E"/>',
-    '🌬': '<path d="M3.5 9.5h11a2.6 2.6 0 1 0-2.4-3.6" stroke="#6488A3" stroke-width="1.7" stroke-linecap="round"/><path d="M3.5 13.2h14.2a2.4 2.4 0 1 1-2.2 3.3" stroke="#8CA8BE" stroke-width="1.7" stroke-linecap="round"/><path d="M5.5 16.8h6.2a1.8 1.8 0 1 1-1.6 2.5" stroke="#A5C4AE" stroke-width="1.6" stroke-linecap="round"/>',
-    '☀': '<circle cx="12" cy="12" r="4.6" fill="#F6D28B" stroke="#C79647" stroke-width="1.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="#C79647" stroke-width="1.7" stroke-linecap="round"/>',
-    '🏪': '<path d="M4.5 10.5V19.5h15V10.5" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.2 10.5l1.6-5h14.4l1.6 5a2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><rect x="9.8" y="14" width="4.4" height="5.5" rx="0.8" fill="#A5C4AE" stroke="#62886E" stroke-width="1.2"/>',
+    '🍵': '<path d="M5 10.5h12v4a6 6 0 0 1-12 0v-4z" fill="#D6E7DB" stroke="#62886E" stroke-width="1.25" stroke-linejoin="round"/><path d="M17 11.8h1.6a2 2 0 0 1 0 4H16.8" stroke="#62886E" stroke-width="1.25" stroke-linecap="round"/><ellipse cx="11" cy="10.5" rx="6" ry="1.8" fill="#8FB29A" stroke="#62886E" stroke-width="1.3"/><path d="M9 6.8c-.4-1 .4-1.8 0-2.8M12.5 6.8c-.4-1 .4-1.8 0-2.8" stroke="#A5C4AE" stroke-width="1.4" stroke-linecap="round"/>',
+    '🗓': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.8" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.25"/><path d="M3.5 9.5h17" stroke="#C76D85" stroke-width="1.4"/><path d="M8 3.2v3M16 3.2v3" stroke="#C76D85" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.5" cy="13.5" r="1.2" fill="#A5C4AE"/><circle cx="12" cy="13.5" r="1.2" fill="#E8A9B8"/><circle cx="15.5" cy="13.5" r="1.2" fill="#A5C4AE"/><circle cx="8.5" cy="17" r="1.2" fill="#E8A9B8"/><circle cx="12" cy="17" r="1.2" fill="#62886E"/>',
+    '🌬': '<path d="M3.5 9.5h11a2.6 2.6 0 1 0-2.4-3.6" stroke="#6488A3" stroke-width="1.3" stroke-linecap="round"/><path d="M3.5 13.2h14.2a2.4 2.4 0 1 1-2.2 3.3" stroke="#8CA8BE" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 16.8h6.2a1.8 1.8 0 1 1-1.6 2.5" stroke="#A5C4AE" stroke-width="1.3" stroke-linecap="round"/>',
+    '☀': '<circle cx="12" cy="12" r="4.6" fill="#F6D28B" stroke="#C79647" stroke-width="1.25"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="#C79647" stroke-width="1.3" stroke-linecap="round"/>',
+    '🏪': '<path d="M4.5 10.5V19.5h15V10.5" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.25" stroke-linejoin="round"/><path d="M3.2 10.5l1.6-5h14.4l1.6 5a2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0 2.3 2.3 0 0 1-4.4 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><rect x="9.8" y="14" width="4.4" height="5.5" rx="0.8" fill="#A5C4AE" stroke="#62886E" stroke-width="1.2"/>',
     '📜': '<path d="M7 4.5h11a2 2 0 0 1 2 2v1.5h-2.5V17a2.5 2.5 0 0 1-2.5 2.5H6a2 2 0 0 1-2-2V16h2.5V6.5A2 2 0 0 1 7 4.5z" fill="#F6EFE0" stroke="#C79647" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3.2" stroke="#B5915B" stroke-width="1.3" stroke-linecap="round"/>',
-    '💐': '<path d="M12 13l-2.5 7.5 2.5-1.2 2.5 1.2L12 13z" fill="#E8D8CE" stroke="#B56B52" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 15h5" stroke="#C76D85" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="9.2" r="2.6" fill="#E8A9B8" stroke="#C76D85" stroke-width="1"/><circle cx="15.5" cy="9.2" r="2.6" fill="#F6D28B" stroke="#C79647" stroke-width="1"/><circle cx="12" cy="6.6" r="2.8" fill="#C76D85"/><circle cx="12" cy="6.6" r="1" fill="#FAF6F0"/><path d="M6.2 12c1.2-.2 2.4.4 3 1.4M17.8 12c-1.2-.2-2.4.4-3 1.4" stroke="#62886E" stroke-width="1.6" stroke-linecap="round"/>',
-    '🌧': '<path d="M6.8 14.5h10.4a3.3 3.3 0 0 0 .3-6.6 4.8 4.8 0 0 0-9.2-1.2 3.8 3.8 0 0 0-1.5 7.8z" fill="#E5EEF5" stroke="#6488A3" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 17.2l-.9 2.3M12.2 17.2l-.9 2.3M15.8 17.2l-.9 2.3" stroke="#6488A3" stroke-width="1.7" stroke-linecap="round"/>',
-    '👁': '<path d="M2.5 12s3.6-5.8 9.5-5.8S21.5 12 21.5 12s-3.6 5.8-9.5 5.8S2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
-    '📝': '<rect x="4" y="3.5" width="13" height="17" rx="2.2" fill="#FAF6F0" stroke="#8C6E63" stroke-width="1.5"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" stroke="#C7A697" stroke-width="1.4" stroke-linecap="round"/><path d="M14.2 16.5l4.6-4.6 1.8 1.8-4.6 4.6-2.4.6z" fill="#F6D28B" stroke="#B56B52" stroke-width="1.2" stroke-linejoin="round"/>',
+    '💐': '<path d="M12 13l-2.5 7.5 2.5-1.2 2.5 1.2L12 13z" fill="#E8D8CE" stroke="#B56B52" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 15h5" stroke="#C76D85" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.5" cy="9.2" r="2.6" fill="#E8A9B8" stroke="#C76D85" stroke-width="1"/><circle cx="15.5" cy="9.2" r="2.6" fill="#F6D28B" stroke="#C79647" stroke-width="1"/><circle cx="12" cy="6.6" r="2.8" fill="#C76D85"/><circle cx="12" cy="6.6" r="1" fill="#FAF6F0"/><path d="M6.2 12c1.2-.2 2.4.4 3 1.4M17.8 12c-1.2-.2-2.4.4-3 1.4" stroke="#62886E" stroke-width="1.3" stroke-linecap="round"/>',
+    '🌧': '<path d="M6.8 14.5h10.4a3.3 3.3 0 0 0 .3-6.6 4.8 4.8 0 0 0-9.2-1.2 3.8 3.8 0 0 0-1.5 7.8z" fill="#E5EEF5" stroke="#6488A3" stroke-width="1.25" stroke-linejoin="round"/><path d="M8.5 17.2l-.9 2.3M12.2 17.2l-.9 2.3M15.8 17.2l-.9 2.3" stroke="#6488A3" stroke-width="1.3" stroke-linecap="round"/>',
+    '👁': '<path d="M2.5 12s3.6-5.8 9.5-5.8S21.5 12 21.5 12s-3.6 5.8-9.5 5.8S2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    '📝': '<rect x="4" y="3.5" width="13" height="17" rx="2.2" fill="#FAF6F0" stroke="#8C6E63" stroke-width="1.25"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" stroke="#C7A697" stroke-width="1.4" stroke-linecap="round"/><path d="M14.2 16.5l4.6-4.6 1.8 1.8-4.6 4.6-2.4.6z" fill="#F6D28B" stroke="#B56B52" stroke-width="1.2" stroke-linejoin="round"/>',
     '🫧': '<circle cx="9.5" cy="13.5" r="5" fill="#E6F2F8" stroke="#7AA4C0" stroke-width="1.4"/><path d="M7.6 11.2a2.8 2.8 0 0 1 2.2-1" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><circle cx="16.5" cy="7.5" r="3" fill="#F2EBF8" stroke="#9B89BE" stroke-width="1.3"/><circle cx="16.8" cy="16.8" r="2" fill="#E8F4EC" stroke="#7BA589" stroke-width="1.2"/>',
-    '⬇': '<path d="M12 4.5v14M6.5 13.5L12 19l5.5-5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
-    '☁': '<path d="M6.8 17.2h10.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6-1.3 4 4 0 0 0-1.2 8.3z" fill="#F2F6FA" stroke="#8CA8BE" stroke-width="1.5" stroke-linejoin="round"/>',
+    '⬇': '<path d="M12 4.5v14M6.5 13.5L12 19l5.5-5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '☁': '<path d="M6.8 17.2h10.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6-1.3 4 4 0 0 0-1.2 8.3z" fill="#F2F6FA" stroke="#8CA8BE" stroke-width="1.25" stroke-linejoin="round"/>',
     '🪵': '<ellipse cx="6.2" cy="13.5" rx="2.6" ry="4.2" fill="#E3C0A8" stroke="#8C5A44" stroke-width="1.4"/><path d="M6.2 9.3h11.6c1.5 0 2.6 1.9 2.6 4.2s-1.1 4.2-2.6 4.2H6.2" fill="#B57B5E" stroke="#8C5A44" stroke-width="1.4"/><ellipse cx="6.2" cy="13.5" rx="2.6" ry="4.2" fill="#E3C0A8" stroke="#8C5A44" stroke-width="1.4"/><ellipse cx="6.2" cy="13.5" rx="1" ry="1.8" stroke="#8C5A44" stroke-width="1.1"/><path d="M12 9.3l1.6-2.5M11.5 13.5h5.5" stroke="#8C5A44" stroke-width="1.3" stroke-linecap="round"/>',
-    '💮': '<path d="M12 3.5a3 3 0 0 1 5.2 2.1 3 3 0 0 1 2.1 5.2 3 3 0 0 1-2.1 5.2 3 3 0 0 1-5.2 2.1 3 3 0 0 1-5.2-2.1 3 3 0 0 1-2.1-5.2 3 3 0 0 1 2.1-5.2A3 3 0 0 1 12 3.5z" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.2"/>',
-    '🕯': '<rect x="8.5" y="10.5" width="7" height="10" rx="1.6" fill="#FAF6F0" stroke="#C79647" stroke-width="1.4"/><path d="M12 10.5V8.8" stroke="#8C6E63" stroke-width="1.3" stroke-linecap="round"/><path d="M12 3.2c1.8 2.1 2.3 3.4 2.3 4.5a2.3 2.3 0 0 1-4.6 0c0-1.1.5-2.4 2.3-4.5z" fill="#F6D28B" stroke="#D18A3B" stroke-width="1.1"/><path d="M6.5 20.5h11" stroke="#B56B52" stroke-width="1.5" stroke-linecap="round"/>',
+    '💮': '<path d="M12 3.5a3 3 0 0 1 5.2 2.1 3 3 0 0 1 2.1 5.2 3 3 0 0 1-2.1 5.2 3 3 0 0 1-5.2 2.1 3 3 0 0 1-5.2-2.1 3 3 0 0 1-2.1-5.2 3 3 0 0 1 2.1-5.2A3 3 0 0 1 12 3.5z" fill="#FAF6F0" stroke="#C76D85" stroke-width="1.25" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.2"/>',
+    '🕯': '<rect x="8.5" y="10.5" width="7" height="10" rx="1.6" fill="#FAF6F0" stroke="#C79647" stroke-width="1.4"/><path d="M12 10.5V8.8" stroke="#8C6E63" stroke-width="1.3" stroke-linecap="round"/><path d="M12 3.2c1.8 2.1 2.3 3.4 2.3 4.5a2.3 2.3 0 0 1-4.6 0c0-1.1.5-2.4 2.3-4.5z" fill="#F6D28B" stroke="#D18A3B" stroke-width="1.1"/><path d="M6.5 20.5h11" stroke="#B56B52" stroke-width="1.25" stroke-linecap="round"/>',
     '📊': '<rect x="4" y="12.5" width="4" height="7.5" rx="1.2" fill="#A5C4AE" stroke="#62886E" stroke-width="1.2"/><rect x="10" y="8" width="4" height="12" rx="1.2" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/><rect x="16" y="4.5" width="4" height="15.5" rx="1.2" fill="#F6D28B" stroke="#C79647" stroke-width="1.2"/>',
-    '🕒': '<circle cx="12" cy="12" r="8.8" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.6"/><path d="M12 7.2V12l3.6 1.8" stroke="#7F6FA1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="#C76D85"/>',
-    '💭': '<path d="M7.5 15.2h9a3.5 3.5 0 0 0 .5-7 4.6 4.6 0 0 0-8.9-1.1 3.7 3.7 0 0 0-.6 8.1z" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="18.2" r="1.3" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.1"/><circle cx="5.5" cy="20.4" r="0.9" fill="#7F6FA1"/>',
-    '🪑': '<path d="M7.5 4.5h9v6.5h-9z" fill="#E3C0A8" stroke="#9B664B" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="11" width="12" height="2.6" rx="1.1" fill="#C98A73" stroke="#9B664B" stroke-width="1.3"/><path d="M7.8 13.6V20M16.2 13.6V20M7.8 16.8h8.4" stroke="#9B664B" stroke-width="1.6" stroke-linecap="round"/>',
+    '🕒': '<circle cx="12" cy="12" r="8.8" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.3"/><path d="M12 7.2V12l3.6 1.8" stroke="#7F6FA1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="#C76D85"/>',
+    '💭': '<path d="M7.5 15.2h9a3.5 3.5 0 0 0 .5-7 4.6 4.6 0 0 0-8.9-1.1 3.7 3.7 0 0 0-.6 8.1z" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8" cy="18.2" r="1.3" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.1"/><circle cx="5.5" cy="20.4" r="0.9" fill="#7F6FA1"/>',
+    '🪑': '<path d="M7.5 4.5h9v6.5h-9z" fill="#E3C0A8" stroke="#9B664B" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="11" width="12" height="2.6" rx="1.1" fill="#C98A73" stroke="#9B664B" stroke-width="1.3"/><path d="M7.8 13.6V20M16.2 13.6V20M7.8 16.8h8.4" stroke="#9B664B" stroke-width="1.3" stroke-linecap="round"/>',
     '🐱': '<path d="M5.5 11.2L6.8 5.2l4 3.1a6.8 6.8 0 0 1 2.4 0l4-3.1 1.3 6a6.4 6.4 0 0 1-13 0z" fill="#F6DFC3" stroke="#B57B5E" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.6" cy="12.6" r="1" fill="#5B464B"/><circle cx="14.4" cy="12.6" r="1" fill="#5B464B"/><path d="M11.2 14.6l.8.7.8-.7" stroke="#C76D85" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 13.6l2.4.4M4.4 15.6l2.2-.3M19.8 13.6l-2.4.4M19.6 15.6l-2.2-.3" stroke="#B57B5E" stroke-width="1.1" stroke-linecap="round"/>',
-    '🌊': '<path d="M3 13.5c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0" stroke="#6488A3" stroke-width="1.8" stroke-linecap="round"/><path d="M3 17.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.2-1.6 5 0" stroke="#8CA8BE" stroke-width="1.7" stroke-linecap="round"/><path d="M5.5 9.5c2-3 5.8-4.2 8.8-2.4 1.2.7 1.6 2 .8 2.8-.8.7-2 .3-2.1-.6" stroke="#6488A3" stroke-width="1.7" stroke-linecap="round"/>',
-    '⬆': '<path d="M12 19.5v-14M6.5 10.5L12 5l5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
-    '🕊': '<path d="M4.5 15.2c2.2-.5 4.2-2.4 5.5-5.2 1.2-2.6 3.2-4.2 5.4-4 1.4.1 2.3 1 2.5 2.2l2 .6-1.9 1.2c-.3 3.6-2.9 6.6-6.9 7.4-2.5.5-5 .1-6.6-2.2z" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 12.2c-2-1.6-3.8-3.6-4.8-6 2.5.4 4.8 1.8 6.4 3.8" fill="#E5EEF5" stroke="#6488A3" stroke-width="1.3" stroke-linejoin="round"/><circle cx="15.8" cy="8.4" r="0.8" fill="#5B464B"/>',
-    '📓': '<rect x="5" y="3.5" width="14" height="17" rx="2.4" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.5"/><path d="M8.5 3.5v17" stroke="#8C6E63" stroke-width="1.4"/><path d="M11.2 8.5h5M11.2 11.8h4" stroke="#B56B52" stroke-width="1.4" stroke-linecap="round"/>',
+    '🌊': '<path d="M3 13.5c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0" stroke="#6488A3" stroke-width="1.4" stroke-linecap="round"/><path d="M3 17.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.2-1.6 5 0" stroke="#8CA8BE" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 9.5c2-3 5.8-4.2 8.8-2.4 1.2.7 1.6 2 .8 2.8-.8.7-2 .3-2.1-.6" stroke="#6488A3" stroke-width="1.3" stroke-linecap="round"/>',
+    '⬆': '<path d="M12 19.5v-14M6.5 10.5L12 5l5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '🕊': '<path d="M4.5 15.2c2.2-.5 4.2-2.4 5.5-5.2 1.2-2.6 3.2-4.2 5.4-4 1.4.1 2.3 1 2.5 2.2l2 .6-1.9 1.2c-.3 3.6-2.9 6.6-6.9 7.4-2.5.5-5 .1-6.6-2.2z" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.5 12.2c-2-1.6-3.8-3.6-4.8-6 2.5.4 4.8 1.8 6.4 3.8" fill="#E5EEF5" stroke="#6488A3" stroke-width="1.3" stroke-linejoin="round"/><circle cx="15.8" cy="8.4" r="0.8" fill="#5B464B"/>',
+    '📓': '<rect x="5" y="3.5" width="14" height="17" rx="2.4" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.25"/><path d="M8.5 3.5v17" stroke="#8C6E63" stroke-width="1.4"/><path d="M11.2 8.5h5M11.2 11.8h4" stroke="#B56B52" stroke-width="1.4" stroke-linecap="round"/>',
     '🪷': '<path d="M12 4.5c2.2 3.2 2.4 7.4 0 10.8-2.4-3.4-2.2-7.6 0-10.8z" fill="#C76D85"/><path d="M12 15.3c-3.6-.8-6.4-3.8-6.6-7.6 3.5.7 5.8 3.5 6.6 7.6z" fill="#E8A9B8" stroke="#C76D85" stroke-width="0.9"/><path d="M12 15.3c3.6-.8 6.4-3.8 6.6-7.6-3.5.7-5.8 3.5-6.6 7.6z" fill="#E8A9B8" stroke="#C76D85" stroke-width="0.9"/><path d="M12 15.8c-4.5.8-8.2-.8-9.2-3.8 3.5-.8 6.8.6 9.2 3.8z" fill="#F8E8EC" stroke="#C76D85" stroke-width="0.9"/><path d="M12 15.8c4.5.8 8.2-.8 9.2-3.8-3.5-.8-6.8.6-9.2 3.8z" fill="#F8E8EC" stroke="#C76D85" stroke-width="0.9"/><ellipse cx="12" cy="18" rx="6.8" ry="1.8" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/>',
-    '📅': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.8" fill="#FAF6F0" stroke="#62886E" stroke-width="1.5"/><path d="M3.5 9.5h17" stroke="#62886E" stroke-width="1.4"/><path d="M8 3.2v3M16 3.2v3" stroke="#62886E" stroke-width="1.7" stroke-linecap="round"/><rect x="8.2" y="12.2" width="7.6" height="5.2" rx="1.2" fill="#D6E7DB" stroke="#62886E" stroke-width="1.1"/>',
-    '🎧': '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="#7F6FA1" stroke-width="1.8" stroke-linecap="round"/><rect x="3.2" y="13.2" width="3.8" height="6.2" rx="1.8" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.4"/><rect x="17" y="13.2" width="3.8" height="6.2" rx="1.8" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.4"/>',
-    '🛁': '<path d="M4 12.5h16v2.2a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.7v-2.2z" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 12.5V7a2.2 2.2 0 0 1 4.2-.8" stroke="#6488A3" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 19.5l-.8 1.5M16.5 19.5l.8 1.5" stroke="#6488A3" stroke-width="1.5" stroke-linecap="round"/><circle cx="14.5" cy="9.5" r="1.4" fill="#E5EEF5" stroke="#8CA8BE" stroke-width="1"/><circle cx="17.2" cy="8" r="1" fill="#E5EEF5" stroke="#8CA8BE" stroke-width="1"/>',
-    '💬': '<path d="M4.5 6.5h15a2.2 2.2 0 0 1 2.2 2.2v7a2.2 2.2 0 0 1-2.2 2.2H10l-4.5 3v-3H4.5a2.2 2.2 0 0 1-2.2-2.2v-7A2.2 2.2 0 0 1 4.5 6.5z" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.8" cy="12.2" r="1.1" fill="#7F6FA1"/><circle cx="12" cy="12.2" r="1.1" fill="#C76D85"/><circle cx="15.2" cy="12.2" r="1.1" fill="#7F6FA1"/>',
-    '✏': '<path d="M15.8 4.2l4 4L9.2 18.8l-4.8 1.1 1.1-4.8L15.8 4.2z" fill="#F6D28B" stroke="#B56B52" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="#C76D85" stroke-width="1.5"/>',
-    '📷': '<rect x="3.2" y="7" width="17.6" height="12.5" rx="2.8" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.5"/><path d="M8.2 7l1.3-2.2h5L15.8 7" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.5"/><circle cx="12" cy="13.2" r="1.4" fill="#6488A3"/>',
-    '🧶': '<circle cx="11.5" cy="11.5" r="7" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.5"/><path d="M6.2 9c3.5-.6 7.5.8 10.6 3.5M5.6 12.8c3.6-.3 7.4 1 10.2 3.2M8.8 5.2c1.2 3.5 1.2 8.2-.2 12.4M13.2 5.2c1 3 .9 7.2-.4 11" stroke="#C76D85" stroke-width="1.2" stroke-linecap="round"/><path d="M15.8 17c1.6 1.8 3.4 2.4 5 1.8" stroke="#C76D85" stroke-width="1.5" stroke-linecap="round"/>',
-    '🎹': '<rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.5"/><path d="M7.6 5.5v13M12 5.5v13M16.4 5.5v13" stroke="#C7B6B0" stroke-width="1.2"/><rect x="6.4" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/><rect x="10.8" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/><rect x="15.2" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/>',
-    '🍳': '<circle cx="10.2" cy="10.5" r="6.8" fill="#6B5B5E" stroke="#4A3B3E" stroke-width="1.3"/><path d="M15.2 15.5l4.8 4.8" stroke="#4A3B3E" stroke-width="2.2" stroke-linecap="round"/><path d="M7 9.8c0-2.2 2-3.8 4-3.3 1.8.4 2.8 2 2.4 3.8-.4 1.8-2.2 3-4.2 2.6C7.8 12.6 7 11.4 7 9.8z" fill="#FAF6F0"/><circle cx="10.4" cy="10.2" r="2" fill="#F6D28B" stroke="#D18A3B" stroke-width="0.9"/>',
-    '✂': '<circle cx="6.8" cy="7.2" r="2.6" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.5"/><circle cx="6.8" cy="16.8" r="2.6" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.5"/><path d="M9 8.6L19.5 16M9 15.4L19.5 8" stroke="#6488A3" stroke-width="1.7" stroke-linecap="round"/>',
-    '🚶': '<circle cx="12.5" cy="5.2" r="2.1" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/><path d="M12.2 8.2l-1.2 5.2 3.2 2.8 1 4.3M11 13.4l-2.6 4.2-1.8 2.4M8.5 11.8l3.7-2.6 3.3 2.3" stroke="#62886E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    '🧘': '<circle cx="12" cy="5.8" r="2.1" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/><path d="M12 8.8v5.5M6.5 13.8c1.8-.4 3.5-2.6 5.5-2.6s3.7 2.2 5.5 2.6M6 18.8c2.2-1.8 4.2-2.6 6-2.6s3.8.8 6 2.6c-2 .8-4 1.2-6 1.2s-4-.4-6-1.2z" stroke="#7F6FA1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-    '💃': '<circle cx="13" cy="5.2" r="2.1" fill="#F6DFC3" stroke="#B56B52" stroke-width="1.2"/><path d="M7.5 10.5c2.2-.8 3.8-1.6 5.5-1.5 1.6.1 3.4 1.2 4.6-.8" stroke="#C76D85" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 9.2l-3.8 7.5h7.2l-2.4-7.5z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 16.7L9 20.5M14.2 16.7l1.8 3.8" stroke="#B56B52" stroke-width="1.6" stroke-linecap="round"/>',
-    '🧹': '<path d="M17.5 3.5L10 13.5" stroke="#9B664B" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 12.2l3.8 2.8-3.8 5.8-5-3.6z" fill="#F6D28B" stroke="#C79647" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.8 13.2l3.6 2.6" stroke="#C76D85" stroke-width="1.8" stroke-linecap="round"/>',
-    '🪜': '<path d="M8 3.5L6.2 20.5M16 3.5l1.8 17M7.7 7.5h8.6M7.3 12h9.4M6.9 16.5h10.2" stroke="#B57B5E" stroke-width="1.8" stroke-linecap="round"/>',
-    '🤸': '<circle cx="12" cy="5.5" r="2.1" fill="#F6DFC3" stroke="#B56B52" stroke-width="1.2"/><path d="M5.5 7.5L12 10.5l6.5-3M12 10.5v4.5M8 20l4-5 4 5" stroke="#62886E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    '💧': '<path d="M12 3.2C9.2 7.2 6.2 10.8 6.2 14.4a5.8 5.8 0 0 0 11.6 0c0-3.6-3-7.2-5.8-11.2z" fill="#C4D9E8" stroke="#6488A3" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.4 14.8a2.8 2.8 0 0 0 2.4 2.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>',
-    '👀': '<ellipse cx="8" cy="12" rx="4.2" ry="5.5" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.5"/><ellipse cx="16" cy="12" rx="4.2" ry="5.5" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.5"/><circle cx="9.2" cy="12.2" r="1.8" fill="#5B464B"/><circle cx="17.2" cy="12.2" r="1.8" fill="#5B464B"/><circle cx="9.8" cy="11.5" r="0.6" fill="#FAF6F0"/><circle cx="17.8" cy="11.5" r="0.6" fill="#FAF6F0"/>',
+    '📅': '<rect x="3.5" y="5" width="17" height="15.5" rx="2.8" fill="#FAF6F0" stroke="#62886E" stroke-width="1.25"/><path d="M3.5 9.5h17" stroke="#62886E" stroke-width="1.4"/><path d="M8 3.2v3M16 3.2v3" stroke="#62886E" stroke-width="1.3" stroke-linecap="round"/><rect x="8.2" y="12.2" width="7.6" height="5.2" rx="1.2" fill="#D6E7DB" stroke="#62886E" stroke-width="1.1"/>',
+    '🎧': '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="#7F6FA1" stroke-width="1.4" stroke-linecap="round"/><rect x="3.2" y="13.2" width="3.8" height="6.2" rx="1.8" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.4"/><rect x="17" y="13.2" width="3.8" height="6.2" rx="1.8" fill="#D5CCE8" stroke="#7F6FA1" stroke-width="1.4"/>',
+    '🛁': '<path d="M4 12.5h16v2.2a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.7v-2.2z" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.5 12.5V7a2.2 2.2 0 0 1 4.2-.8" stroke="#6488A3" stroke-width="1.25" stroke-linecap="round"/><path d="M7.5 19.5l-.8 1.5M16.5 19.5l.8 1.5" stroke="#6488A3" stroke-width="1.25" stroke-linecap="round"/><circle cx="14.5" cy="9.5" r="1.4" fill="#E5EEF5" stroke="#8CA8BE" stroke-width="1"/><circle cx="17.2" cy="8" r="1" fill="#E5EEF5" stroke="#8CA8BE" stroke-width="1"/>',
+    '💬': '<path d="M4.5 6.5h15a2.2 2.2 0 0 1 2.2 2.2v7a2.2 2.2 0 0 1-2.2 2.2H10l-4.5 3v-3H4.5a2.2 2.2 0 0 1-2.2-2.2v-7A2.2 2.2 0 0 1 4.5 6.5z" fill="#FAF6F0" stroke="#7F6FA1" stroke-width="1.25" stroke-linejoin="round"/><circle cx="8.8" cy="12.2" r="1.1" fill="#7F6FA1"/><circle cx="12" cy="12.2" r="1.1" fill="#C76D85"/><circle cx="15.2" cy="12.2" r="1.1" fill="#7F6FA1"/>',
+    '✏': '<path d="M15.8 4.2l4 4L9.2 18.8l-4.8 1.1 1.1-4.8L15.8 4.2z" fill="#F6D28B" stroke="#B56B52" stroke-width="1.25" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="#C76D85" stroke-width="1.25"/>',
+    '📷': '<rect x="3.2" y="7" width="17.6" height="12.5" rx="2.8" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.25"/><path d="M8.2 7l1.3-2.2h5L15.8 7" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="#FAF6F0" stroke="#6488A3" stroke-width="1.25"/><circle cx="12" cy="13.2" r="1.4" fill="#6488A3"/>',
+    '🧶': '<circle cx="11.5" cy="11.5" r="7" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.25"/><path d="M6.2 9c3.5-.6 7.5.8 10.6 3.5M5.6 12.8c3.6-.3 7.4 1 10.2 3.2M8.8 5.2c1.2 3.5 1.2 8.2-.2 12.4M13.2 5.2c1 3 .9 7.2-.4 11" stroke="#C76D85" stroke-width="1.2" stroke-linecap="round"/><path d="M15.8 17c1.6 1.8 3.4 2.4 5 1.8" stroke="#C76D85" stroke-width="1.25" stroke-linecap="round"/>',
+    '🎹': '<rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.25"/><path d="M7.6 5.5v13M12 5.5v13M16.4 5.5v13" stroke="#C7B6B0" stroke-width="1.2"/><rect x="6.4" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/><rect x="10.8" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/><rect x="15.2" y="5.5" width="2.4" height="7.5" rx="0.6" fill="#5B464B"/>',
+    '🍳': '<circle cx="10.2" cy="10.5" r="6.8" fill="#6B5B5E" stroke="#4A3B3E" stroke-width="1.3"/><path d="M15.2 15.5l4.8 4.8" stroke="#4A3B3E" stroke-width="1.45" stroke-linecap="round"/><path d="M7 9.8c0-2.2 2-3.8 4-3.3 1.8.4 2.8 2 2.4 3.8-.4 1.8-2.2 3-4.2 2.6C7.8 12.6 7 11.4 7 9.8z" fill="#FAF6F0"/><circle cx="10.4" cy="10.2" r="2" fill="#F6D28B" stroke="#D18A3B" stroke-width="0.9"/>',
+    '✂': '<circle cx="6.8" cy="7.2" r="2.6" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.25"/><circle cx="6.8" cy="16.8" r="2.6" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.25"/><path d="M9 8.6L19.5 16M9 15.4L19.5 8" stroke="#6488A3" stroke-width="1.3" stroke-linecap="round"/>',
+    '🚶': '<circle cx="12.5" cy="5.2" r="2.1" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/><path d="M12.2 8.2l-1.2 5.2 3.2 2.8 1 4.3M11 13.4l-2.6 4.2-1.8 2.4M8.5 11.8l3.7-2.6 3.3 2.3" stroke="#62886E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '🧘': '<circle cx="12" cy="5.8" r="2.1" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/><path d="M12 8.8v5.5M6.5 13.8c1.8-.4 3.5-2.6 5.5-2.6s3.7 2.2 5.5 2.6M6 18.8c2.2-1.8 4.2-2.6 6-2.6s3.8.8 6 2.6c-2 .8-4 1.2-6 1.2s-4-.4-6-1.2z" stroke="#7F6FA1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
+    '💃': '<circle cx="13" cy="5.2" r="2.1" fill="#F6DFC3" stroke="#B56B52" stroke-width="1.2"/><path d="M7.5 10.5c2.2-.8 3.8-1.6 5.5-1.5 1.6.1 3.4 1.2 4.6-.8" stroke="#C76D85" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 9.2l-3.8 7.5h7.2l-2.4-7.5z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 16.7L9 20.5M14.2 16.7l1.8 3.8" stroke="#B56B52" stroke-width="1.3" stroke-linecap="round"/>',
+    '🧹': '<path d="M17.5 3.5L10 13.5" stroke="#9B664B" stroke-width="1.4" stroke-linecap="round"/><path d="M8.5 12.2l3.8 2.8-3.8 5.8-5-3.6z" fill="#F6D28B" stroke="#C79647" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.8 13.2l3.6 2.6" stroke="#C76D85" stroke-width="1.4" stroke-linecap="round"/>',
+    '🪜': '<path d="M8 3.5L6.2 20.5M16 3.5l1.8 17M7.7 7.5h8.6M7.3 12h9.4M6.9 16.5h10.2" stroke="#B57B5E" stroke-width="1.4" stroke-linecap="round"/>',
+    '🤸': '<circle cx="12" cy="5.5" r="2.1" fill="#F6DFC3" stroke="#B56B52" stroke-width="1.2"/><path d="M5.5 7.5L12 10.5l6.5-3M12 10.5v4.5M8 20l4-5 4 5" stroke="#62886E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '💧': '<path d="M12 3.2C9.2 7.2 6.2 10.8 6.2 14.4a5.8 5.8 0 0 0 11.6 0c0-3.6-3-7.2-5.8-11.2z" fill="#C4D9E8" stroke="#6488A3" stroke-width="1.25" stroke-linejoin="round"/><path d="M9.4 14.8a2.8 2.8 0 0 0 2.4 2.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>',
+    '👀': '<ellipse cx="8" cy="12" rx="4.2" ry="5.5" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.25"/><ellipse cx="16" cy="12" rx="4.2" ry="5.5" fill="#FAF6F0" stroke="#5B464B" stroke-width="1.25"/><circle cx="9.2" cy="12.2" r="1.8" fill="#5B464B"/><circle cx="17.2" cy="12.2" r="1.8" fill="#5B464B"/><circle cx="9.8" cy="11.5" r="0.6" fill="#FAF6F0"/><circle cx="17.8" cy="11.5" r="0.6" fill="#FAF6F0"/>',
     '🤲': '<path d="M3.5 14.5c1.2 3 3.6 4.8 7 4.8h.5V12c0-1-.7-1.6-1.5-1.6s-1.4.6-1.4 1.5v2.3l-2.6-2.5c-.7-.7-1.8-.6-2.2.2-.3.7-.2 1.6.2 2.6z" fill="#F6DFC3" stroke="#B57B5E" stroke-width="1.3" stroke-linejoin="round"/><path d="M20.5 14.5c-1.2 3-3.6 4.8-7 4.8H13V12c0-1 .7-1.6 1.5-1.6s1.4.6 1.4 1.5v2.3l2.6-2.5c.7-.7 1.8-.6 2.2.2.3.7.2 1.6-.2 2.6z" fill="#F6DFC3" stroke="#B57B5E" stroke-width="1.3" stroke-linejoin="round"/>',
-    '👂': '<path d="M7.5 9.8a5.2 5.2 0 1 1 9.8 2.4c-.7 1.4-2.1 2.2-2.6 3.8-.5 1.6-1.6 3.2-3.5 3.2-1.8 0-3-1.2-3-2.6" fill="#F6DFC3" stroke="#B57B5E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 10.2a2.4 2.4 0 0 1 4.2 1.6c-.4.9-1.2 1.3-1.5 2.4" stroke="#B57B5E" stroke-width="1.4" stroke-linecap="round"/>',
-    '🔔': '<path d="M12 4.2a5.5 5.5 0 0 0-5.5 5.5v3.8L4.8 16.5h14.4l-1.7-3V9.7A5.5 5.5 0 0 0 12 4.2z" fill="#F6D28B" stroke="#C79647" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 18.2a2.2 2.2 0 0 0 4 0" stroke="#C79647" stroke-width="1.6" stroke-linecap="round"/><path d="M12 2.8v1.4" stroke="#C79647" stroke-width="1.7" stroke-linecap="round"/>',
+    '👂': '<path d="M7.5 9.8a5.2 5.2 0 1 1 9.8 2.4c-.7 1.4-2.1 2.2-2.6 3.8-.5 1.6-1.6 3.2-3.5 3.2-1.8 0-3-1.2-3-2.6" fill="#F6DFC3" stroke="#B57B5E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 10.2a2.4 2.4 0 0 1 4.2 1.6c-.4.9-1.2 1.3-1.5 2.4" stroke="#B57B5E" stroke-width="1.4" stroke-linecap="round"/>',
+    '🔔': '<path d="M12 4.2a5.5 5.5 0 0 0-5.5 5.5v3.8L4.8 16.5h14.4l-1.7-3V9.7A5.5 5.5 0 0 0 12 4.2z" fill="#F6D28B" stroke="#C79647" stroke-width="1.25" stroke-linejoin="round"/><path d="M10 18.2a2.2 2.2 0 0 0 4 0" stroke="#C79647" stroke-width="1.3" stroke-linecap="round"/><path d="M12 2.8v1.4" stroke="#C79647" stroke-width="1.3" stroke-linecap="round"/>',
     '♥': '<path d="M12 20.2s-7.4-4.7-8.8-9C2.1 7.8 4.4 4.6 7.8 4.6c1.9 0 3.4 1 4.2 2.4.8-1.4 2.3-2.4 4.2-2.4 3.4 0 5.7 3.2 4.6 6.6-1.4 4.3-8.8 9-8.8 9z" fill="#C76D85" stroke="#C76D85" stroke-width="1.2" stroke-linejoin="round"/>',
-    '♡': '<path d="M12 20.2s-7.4-4.7-8.8-9C2.1 7.8 4.4 4.6 7.8 4.6c1.9 0 3.4 1 4.2 2.4.8-1.4 2.3-2.4 4.2-2.4 3.4 0 5.7 3.2 4.6 6.6-1.4 4.3-8.8 9-8.8 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
-    '✎': '<path d="M15.8 4.2l4 4L9.2 18.8l-4.8 1.1 1.1-4.8L15.8 4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="1.6"/>',
-    '🎁': '<rect x="4" y="10.2" width="16" height="10" rx="2" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.5"/><rect x="3.2" y="7.5" width="17.6" height="3.2" rx="1.2" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3"/><path d="M12 7.5v12.7" stroke="#C76D85" stroke-width="1.8"/><path d="M12 7.5c-1.5-2.6-4.5-3.2-4.8-1.4-.3 1.4 2.2 1.4 4.8 1.4zm0 0c1.5-2.6 4.5-3.2 4.8-1.4.3 1.4-2.2 1.4-4.8 1.4z" fill="#F6D28B" stroke="#C79647" stroke-width="1.2"/>',
+    '♡': '<path d="M12 20.2s-7.4-4.7-8.8-9C2.1 7.8 4.4 4.6 7.8 4.6c1.9 0 3.4 1 4.2 2.4.8-1.4 2.3-2.4 4.2-2.4 3.4 0 5.7 3.2 4.6 6.6-1.4 4.3-8.8 9-8.8 9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+    '✎': '<path d="M15.8 4.2l4 4L9.2 18.8l-4.8 1.1 1.1-4.8L15.8 4.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="1.3"/>',
+    '🎁': '<rect x="4" y="10.2" width="16" height="10" rx="2" fill="#F8E8EC" stroke="#C76D85" stroke-width="1.25"/><rect x="3.2" y="7.5" width="17.6" height="3.2" rx="1.2" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3"/><path d="M12 7.5v12.7" stroke="#C76D85" stroke-width="1.4"/><path d="M12 7.5c-1.5-2.6-4.5-3.2-4.8-1.4-.3 1.4 2.2 1.4 4.8 1.4zm0 0c1.5-2.6 4.5-3.2 4.8-1.4.3 1.4-2.2 1.4-4.8 1.4z" fill="#F6D28B" stroke="#C79647" stroke-width="1.2"/>',
     '🌻': '<g fill="#F6D28B" stroke="#C79647" stroke-width="0.9"><ellipse cx="12" cy="5.2" rx="1.9" ry="3.2"/><ellipse cx="12" cy="18.8" rx="1.9" ry="3.2"/><ellipse cx="5.2" cy="12" rx="3.2" ry="1.9"/><ellipse cx="18.8" cy="12" rx="3.2" ry="1.9"/><ellipse cx="7.2" cy="7.2" rx="1.8" ry="3" transform="rotate(-45 7.2 7.2)"/><ellipse cx="16.8" cy="16.8" rx="1.8" ry="3" transform="rotate(-45 16.8 16.8)"/><ellipse cx="16.8" cy="7.2" rx="1.8" ry="3" transform="rotate(45 16.8 7.2)"/><ellipse cx="7.2" cy="16.8" rx="1.8" ry="3" transform="rotate(45 7.2 16.8)"/></g><circle cx="12" cy="12" r="4.2" fill="#8C5A44" stroke="#6B4231" stroke-width="1"/><circle cx="10.8" cy="11.2" r="0.7" fill="#E3C0A8"/><circle cx="13.2" cy="12.8" r="0.7" fill="#E3C0A8"/>',
-    '🎀': '<path d="M12 11.2C8.5 7.5 4.2 7.5 4.2 11.2s4.3 3.7 7.8 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 11.2c3.5-3.7 7.8-3.7 7.8 0s-4.3 3.7-7.8 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.8 12.6L7.5 19.5M13.2 12.6l3.3 6.9" stroke="#C76D85" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11.2" r="2" fill="#C76D85"/>',
-    '🌈': '<path d="M3.5 17.5a8.5 8.5 0 0 1 17 0" stroke="#E8A9B8" stroke-width="2.2" stroke-linecap="round"/><path d="M6.2 17.5a5.8 5.8 0 0 1 11.6 0" stroke="#F6D28B" stroke-width="2.2" stroke-linecap="round"/><path d="M8.9 17.5a3.1 3.1 0 0 1 6.2 0" stroke="#A5C4AE" stroke-width="2.2" stroke-linecap="round"/>',
-    '🌺': '<g fill="#E08CA2" stroke="#C76D85" stroke-width="0.9"><circle cx="12" cy="6.8" r="3.6"/><circle cx="17" cy="10.4" r="3.6"/><circle cx="15.1" cy="16.2" r="3.6"/><circle cx="8.9" cy="16.2" r="3.6"/><circle cx="7" cy="10.4" r="3.6"/></g><circle cx="12" cy="12" r="2.2" fill="#C76D85"/><path d="M12 12l4.2-4.8" stroke="#F6D28B" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="6.8" r="1.3" fill="#F6D28B" stroke="#C79647" stroke-width="0.8"/>',
-    '🏡': '<path d="M4.5 11.5L12 5l7.5 6.5V19.5h-15z" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9-7.6L21 12" stroke="#C76D85" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="13.8" width="4" height="5.7" rx="0.8" fill="#E3C0A8" stroke="#9B664B" stroke-width="1.2"/><circle cx="6.2" cy="17.8" r="2.2" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/><circle cx="18.2" cy="18" r="1.8" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/>',
-    '📥': '<path d="M4.5 12.5h4.2l1.3 2.5h4l1.3-2.5h4.2v5a2.2 2.2 0 0 1-2.2 2.2H6.7a2.2 2.2 0 0 1-2.2-2.2v-5z" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 4.2v7.2M9.2 8.8L12 11.6l2.8-2.8" stroke="#62886E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+    '🎀': '<path d="M12 11.2C8.5 7.5 4.2 7.5 4.2 11.2s4.3 3.7 7.8 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 11.2c3.5-3.7 7.8-3.7 7.8 0s-4.3 3.7-7.8 0z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.8 12.6L7.5 19.5M13.2 12.6l3.3 6.9" stroke="#C76D85" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="11.2" r="2" fill="#C76D85"/>',
+    '🌈': '<path d="M3.5 17.5a8.5 8.5 0 0 1 17 0" stroke="#E8A9B8" stroke-width="1.45" stroke-linecap="round"/><path d="M6.2 17.5a5.8 5.8 0 0 1 11.6 0" stroke="#F6D28B" stroke-width="1.45" stroke-linecap="round"/><path d="M8.9 17.5a3.1 3.1 0 0 1 6.2 0" stroke="#A5C4AE" stroke-width="1.45" stroke-linecap="round"/>',
+    '🌺': '<g fill="#E08CA2" stroke="#C76D85" stroke-width="0.9"><circle cx="12" cy="6.8" r="3.6"/><circle cx="17" cy="10.4" r="3.6"/><circle cx="15.1" cy="16.2" r="3.6"/><circle cx="8.9" cy="16.2" r="3.6"/><circle cx="7" cy="10.4" r="3.6"/></g><circle cx="12" cy="12" r="2.2" fill="#C76D85"/><path d="M12 12l4.2-4.8" stroke="#F6D28B" stroke-width="1.3" stroke-linecap="round"/><circle cx="16.5" cy="6.8" r="1.3" fill="#F6D28B" stroke="#C79647" stroke-width="0.8"/>',
+    '🏡': '<path d="M4.5 11.5L12 5l7.5 6.5V19.5h-15z" fill="#FAF6F0" stroke="#B56B52" stroke-width="1.25" stroke-linejoin="round"/><path d="M3 12l9-7.6L21 12" stroke="#C76D85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="13.8" width="4" height="5.7" rx="0.8" fill="#E3C0A8" stroke="#9B664B" stroke-width="1.2"/><circle cx="6.2" cy="17.8" r="2.2" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/><circle cx="18.2" cy="18" r="1.8" fill="#A5C4AE" stroke="#62886E" stroke-width="1.1"/>',
+    '📥': '<path d="M4.5 12.5h4.2l1.3 2.5h4l1.3-2.5h4.2v5a2.2 2.2 0 0 1-2.2 2.2H6.7a2.2 2.2 0 0 1-2.2-2.2v-5z" fill="#E8D8CE" stroke="#8C6E63" stroke-width="1.25" stroke-linejoin="round"/><path d="M12 4.2v7.2M9.2 8.8L12 11.6l2.8-2.8" stroke="#62886E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
   };
 
   var FALLBACK = '<path d="M12 3l1.6 4.8 4.8 1.6-4.8 1.6L12 15.8l-1.6-4.8L5.6 9.4l4.8-1.6z" fill="#F6D28B" stroke="#C79647" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.5" cy="17" r="1.6" fill="#E8A9B8"/>';
@@ -6475,6 +6757,18 @@ svg.em-svg {
       'an.timesCount': '{n} lần ({pct}%)',
       'an.weekdayBest': 'Ngày trong tuần bạn giữ nhịp tốt nhất là {dow} ({clean} ngày giữ được trong khoảng đang xem).',
       'an.weekdayEmpty': 'Ghi nhận đều đặn để khám phá nhịp sinh học trong tuần của riêng bạn 🌿',
+      'an.radarTitle': 'Nhịp cân bằng khu vườn',
+      'an.radarSub': '6 chiều chăm sóc bản thân được tính trực tiếp từ nhật ký, cảm xúc và dữ liệu hiện tại của bạn.',
+      'an.radarAria': 'Biểu đồ radar 6 chiều chăm sóc bản thân',
+      'an.radarAvg': 'Trung bình {pct}%',
+      'an.radarSteady': 'Giữ nhịp',
+      'an.radarConsistency': 'Đều đặn',
+      'an.radarResilience': 'Vượt cơn thèm',
+      'an.radarMood': 'Cảm xúc',
+      'an.radarJournal': 'Nhật ký',
+      'an.radarCalm': 'Bình yên',
+      'an.barTooltipRich': '{val}/{max} ngày giữ được · {rec} đã ghi ({rate}%)',
+      'an.trendTooltipRich': '{rate}% giữ được ({clean}/{rec} ngày trong 7 ngày gần nhất)',
 
       // Garden View
       'garden.subTabsAria': 'Các góc trong khu vườn',
@@ -6957,6 +7251,18 @@ svg.em-svg {
       'an.timesCount': '{n} times ({pct}%)',
       'an.weekdayBest': 'Your steadiest day of the week in this range is {dow} ({clean} steady days).',
       'an.weekdayEmpty': 'Check in regularly to discover your own weekly rhythm 🌿',
+      'an.radarTitle': 'Garden balance rhythm',
+      'an.radarSub': 'Six self-care dimensions computed directly from your live check-ins, moods, journals, and calm sessions.',
+      'an.radarAria': 'Six-axis self-care radar chart',
+      'an.radarAvg': 'Avg {pct}%',
+      'an.radarSteady': 'Steadiness',
+      'an.radarConsistency': 'Consistency',
+      'an.radarResilience': 'Urge Resilience',
+      'an.radarMood': 'Mood Care',
+      'an.radarJournal': 'Journaling',
+      'an.radarCalm': 'Mindful Calm',
+      'an.barTooltipRich': '{val}/{max} steady days · {rec} logged ({rate}%)',
+      'an.trendTooltipRich': '{rate}% steady ({clean}/{rec} days in trailing 7-day window)',
 
       // Garden View
       'garden.subTabsAria': 'Garden sections',
@@ -9361,6 +9667,7 @@ svg.em-svg {
    */
   function computeAnalytics(state, preset, customStart, customEnd) {
     var range = resolveRange(state, preset, customStart, customEnd);
+    var clamp = function (v) { return Math.max(0, Math.min(100, Math.round(v))); };
 
     var totalSpanDays = Math.max(1, Math.round((range.end - range.start) / 864e5) + 1);
     var clean = 0;
@@ -9368,6 +9675,18 @@ svg.em-svg {
     var unmarked = 0;
     var notesInRange = 0;
     var journalsInRange = 0;
+
+    // Unified mood dates map (explicit moodEntries + journal moods)
+    var moodDateSet = {};
+    if (state.journals) {
+      Object.keys(state.journals).forEach(function (jk) {
+        if (state.journals[jk] && state.journals[jk].mood) moodDateSet[jk] = true;
+      });
+    }
+    (state.moodEntries || []).forEach(function (me) {
+      if (me && me.date) moodDateSet[me.date] = true;
+    });
+    var moodsInRange = 0;
 
     var daily = [];
     for (var i = 0; i < totalSpanDays; i++) {
@@ -9380,14 +9699,15 @@ svg.em-svg {
 
       if (state.notes[k]) notesInRange++;
       if (state.journals && state.journals[k]) journalsInRange++;
+      if (moodDateSet[k]) moodsInRange++;
       daily.push({ key: k, date: dt, status: st });
     }
 
     var recorded = clean + slip;
-    var completionRate = recorded > 0 ? Math.round((clean / recorded) * 100) : 0;
-    var consistencyRate = Math.round((recorded / totalSpanDays) * 100);
+    var completionRate = recorded > 0 ? clamp((clean / recorded) * 100) : 0;
+    var consistencyRate = clamp((recorded / totalSpanDays) * 100);
 
-    // Weekly buckets
+    // Weekly buckets (true 7-day scale)
     var weeklySeries = [];
     var endDow = (range.end.getDay() + 6) % 7;
     var currentWeekMon = addDays(range.end, -endDow);
@@ -9407,16 +9727,18 @@ svg.em-svg {
         clean: wClean,
         slip: wSlip,
         recorded: wRec,
-        rate: wRec > 0 ? Math.round((wClean / wRec) * 100) : 0
+        maxDays: 7,
+        rate: wRec > 0 ? clamp((wClean / wRec) * 100) : 0
       });
     }
 
-    // Monthly buckets (last 6 months ending at range.end)
+    // Monthly buckets (last 6 months ending at range.end, using true calendar daysInMonth)
     var monthlySeries = [];
     for (var m = 5; m >= 0; m--) {
       var mDate = new Date(range.end.getFullYear(), range.end.getMonth() - m, 1, 12, 0, 0);
       var y = mDate.getFullYear();
       var mo = mDate.getMonth();
+      var daysInMonth = new Date(y, mo + 1, 0).getDate();
       var prefix = y + '-' + pad(mo + 1) + '-';
       var mClean = 0;
       var mSlip = 0;
@@ -9433,41 +9755,39 @@ svg.em-svg {
         clean: mClean,
         slip: mSlip,
         recorded: mRec,
-        rate: mRec > 0 ? Math.round((mClean / mRec) * 100) : 0
+        maxDays: daysInMonth,
+        rate: mRec > 0 ? clamp((mClean / mRec) * 100) : 0
       });
     }
 
-    // Behavioral Trend (rolling 7-day clean ratio over range)
+    // Behavioral Trend (true trailing 7-day rolling clean ratio looked up directly in state.days)
+    function rolling7At(dtRef) {
+      var wC = 0;
+      var wR = 0;
+      for (var back = 0; back < 7; back++) {
+        var rk = dateKey(addDays(dtRef, -back));
+        var rst = state.days[rk];
+        if (rst === 'clean') { wC++; wR++; }
+        else if (rst === 'slip') { wR++; }
+      }
+      return {
+        label: I.shortDate(dateKey(dtRef)),
+        clean: wC,
+        recorded: wR,
+        rate: wR > 0 ? clamp((wC / wR) * 100) : null
+      };
+    }
+
     var trendPoints = [];
     var step = Math.max(1, Math.floor(daily.length / 10));
     for (var idx = 0; idx < daily.length; idx += step) {
-      var winStart = Math.max(0, idx - 6);
-      var wC = 0;
-      var wR = 0;
-      for (var j = winStart; j <= idx; j++) {
-        if (daily[j].status === 'clean') { wC++; wR++; }
-        else if (daily[j].status === 'slip') { wR++; }
-      }
-      trendPoints.push({
-        label: I.shortDate(daily[idx].key),
-        rate: wR > 0 ? Math.round((wC / wR) * 100) : null,
-        recorded: wR
-      });
+      trendPoints.push(rolling7At(daily[idx].date));
     }
-    if (daily.length > 1 && trendPoints.length && trendPoints[trendPoints.length - 1].label !== I.shortDate(daily[daily.length - 1].key)) {
-      var lastIdx = daily.length - 1;
-      var lwStart = Math.max(0, lastIdx - 6);
-      var lwC = 0;
-      var lwR = 0;
-      for (var q = lwStart; q <= lastIdx; q++) {
-        if (daily[q].status === 'clean') { lwC++; lwR++; }
-        else if (daily[q].status === 'slip') { lwR++; }
+    if (daily.length > 1) {
+      var lastPt = rolling7At(daily[daily.length - 1].date);
+      if (!trendPoints.length || trendPoints[trendPoints.length - 1].label !== lastPt.label) {
+        trendPoints.push(lastPt);
       }
-      trendPoints.push({
-        label: I.shortDate(daily[lastIdx].key),
-        rate: lwR > 0 ? Math.round((lwC / lwR) * 100) : null,
-        recorded: lwR
-      });
     }
 
     // Urge Logs inside date range (canonicalized so VI + EN entries merge cleanly)
@@ -9482,12 +9802,16 @@ svg.em-svg {
     var periodCounts = {};
     C.PERIODS.forEach(function (p) { periodCounts[p] = 0; });
     var reasonCounts = {};
+    var resistedInRange = 0;
+    var gaveInRange = 0;
 
     urgesInRange.forEach(function (u) {
       var cp = I.canonPeriod(u.p);
       var cr = I.canonReason(u.r);
       if (cp && periodCounts[cp] !== undefined) periodCounts[cp]++;
       if (cr) reasonCounts[cr] = (reasonCounts[cr] || 0) + 1;
+      if (u.resisted === true) resistedInRange++;
+      else if (u.resisted === false) gaveInRange++;
     });
 
     var periodBreakdown = C.PERIODS.map(function (p) {
@@ -9496,7 +9820,7 @@ svg.em-svg {
         key: p,
         label: I.periodLabel(p),
         count: count,
-        pct: urgesInRange.length ? Math.round((count / urgesInRange.length) * 100) : 0
+        pct: urgesInRange.length ? clamp((count / urgesInRange.length) * 100) : 0
       };
     });
 
@@ -9505,7 +9829,7 @@ svg.em-svg {
         key: r,
         label: I.reasonLabel(r),
         count: reasonCounts[r],
-        pct: urgesInRange.length ? Math.round((reasonCounts[r] / urgesInRange.length) * 100) : 0
+        pct: urgesInRange.length ? clamp((reasonCounts[r] / urgesInRange.length) * 100) : 0
       };
     }).sort(function (a, b) { return b.count - a.count; });
 
@@ -9520,11 +9844,82 @@ svg.em-svg {
       else if (item.status === 'slip') weekdayStats[dow].slip++;
     });
 
-    var totalUrgeActions = (state.resisted || 0) + (state.gave || 0);
-    var resistRate = totalUrgeActions > 0 ? Math.round((state.resisted / totalUrgeActions) * 100) : null;
+    var allTimeUrgeActions = (state.resisted || 0) + (state.gave || 0);
+    var allTimeResistRate = allTimeUrgeActions > 0 ? clamp((state.resisted / allTimeUrgeActions) * 100) : null;
+    var rangeUrgeOutcomes = resistedInRange + gaveInRange;
+    var useRangeUrge = preset !== 'all' && rangeUrgeOutcomes > 0;
+    var resistRate = useRangeUrge
+      ? clamp((resistedInRange / rangeUrgeOutcomes) * 100)
+      : (preset === 'all' ? allTimeResistRate : (rangeUrgeOutcomes > 0 ? clamp((resistedInRange / rangeUrgeOutcomes) * 100) : allTimeResistRate));
+    var displayResisted = useRangeUrge ? resistedInRange : (state.resisted || 0);
+
+    // 6-Axis Garden Rhythm Radar (single source of truth from live state & active range)
+    var memoriesInRange = (state.memories || []).filter(function (mem) {
+      if (preset === 'all') return true;
+      if (mem.date) return mem.date >= range.startKey && mem.date <= range.endKey;
+      return mem.createdAt >= startMs && mem.createdAt <= endMs;
+    }).length;
+    var calmSessions = ((state.comfort && state.comfort.breathSessions) || 0)
+      + ((state.comfort && state.comfort.groundingSessions) || 0);
+    var calmRaw = calmSessions + memoriesInRange;
+    var calmTarget = Math.max(2, Math.round(totalSpanDays / 7) * 2);
+
+    var radarAxes = [
+      {
+        id: 'steady',
+        label: I.t('an.radarSteady'),
+        value: completionRate,
+        raw: clean,
+        max: Math.max(recorded, 1),
+        detail: clean + '/' + recorded
+      },
+      {
+        id: 'consistency',
+        label: I.t('an.radarConsistency'),
+        value: consistencyRate,
+        raw: recorded,
+        max: totalSpanDays,
+        detail: recorded + '/' + totalSpanDays
+      },
+      {
+        id: 'resilience',
+        label: I.t('an.radarResilience'),
+        value: resistRate !== null ? resistRate : 0,
+        raw: displayResisted,
+        max: useRangeUrge ? rangeUrgeOutcomes : allTimeUrgeActions,
+        detail: (useRangeUrge ? rangeUrgeOutcomes : allTimeUrgeActions) > 0
+          ? displayResisted + '/' + (useRangeUrge ? rangeUrgeOutcomes : allTimeUrgeActions)
+          : '0/0'
+      },
+      {
+        id: 'mood',
+        label: I.t('an.radarMood'),
+        value: clamp((moodsInRange / totalSpanDays) * 100),
+        raw: moodsInRange,
+        max: totalSpanDays,
+        detail: moodsInRange + '/' + totalSpanDays
+      },
+      {
+        id: 'journal',
+        label: I.t('an.radarJournal'),
+        value: clamp((journalsInRange / totalSpanDays) * 100),
+        raw: journalsInRange,
+        max: totalSpanDays,
+        detail: journalsInRange + '/' + totalSpanDays
+      },
+      {
+        id: 'calm',
+        label: I.t('an.radarCalm'),
+        value: clamp((calmRaw / calmTarget) * 100),
+        raw: calmRaw,
+        max: calmTarget,
+        detail: calmRaw + '/' + calmTarget
+      }
+    ];
 
     return {
       range: range,
+      preset: preset,
       totalSpanDays: totalSpanDays,
       clean: clean,
       slip: slip,
@@ -9538,10 +9933,14 @@ svg.em-svg {
       monthlySeries: monthlySeries,
       trendPoints: trendPoints,
       urgesInRange: urgesInRange,
+      resistedInRange: resistedInRange,
+      gaveInRange: gaveInRange,
+      displayResisted: displayResisted,
       periodBreakdown: periodBreakdown,
       reasonBreakdown: reasonBreakdown,
       weekdayStats: weekdayStats,
       resistRate: resistRate,
+      radarAxes: radarAxes,
       allTimeRecorded: Object.keys(state.days).length
     };
   }
@@ -9701,7 +10100,8 @@ svg.em-svg {
    * Computes current non-punitive progress value for any gentle unlock requirement type.
    */
   function metricValue(state, reqType) {
-    if (!state || reqType === 'free') return 999;
+    if (reqType === 'free') return 1;
+    if (!state) return 0;
     switch (reqType) {
       case 'flowers':
         return CNN.Analytics.calcFlowers(state);
@@ -9780,7 +10180,7 @@ svg.em-svg {
     var stemStroke = silhouette ? '#B8ADA5' : '#769E7D';
     var leafFill = silhouette ? '#C7BDB6' : '#92B898';
 
-    var stem = '<path d="M16 30 Q16 23 16 17" stroke="' + stemStroke + '" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    var stem = '<path d="M16 30 Q16 23 16 17" stroke="' + stemStroke + '" stroke-width="1.45" stroke-linecap="round" fill="none"/>'
       + '<path d="M16 26 Q10.5 24 10.5 20.5 Q14.8 20.5 16 24.5" fill="' + leafFill + '"/>';
 
     var body = '';
@@ -9816,7 +10216,7 @@ svg.em-svg {
           + '<circle cx="16" cy="13.5" r="1.7" fill="' + (silhouette ? c2 : '#FFF6D6') + '"/>';
         break;
       case 'lavender':
-        body = '<path d="M16 30 L16 7" stroke="' + stemStroke + '" stroke-width="1.8" stroke-linecap="round"/>'
+        body = '<path d="M16 30 L16 7" stroke="' + stemStroke + '" stroke-width="1.4" stroke-linecap="round"/>'
           + '<path d="M16 26 Q11 24 11 21 Q15 21 16 25" fill="' + leafFill + '"/>'
           + '<ellipse cx="13.5" cy="18" rx="2.2" ry="1.4" transform="rotate(-25 13.5 18)" fill="' + (silhouette ? c1 : '#B5A4D4') + '"/>'
           + '<ellipse cx="18.5" cy="17.5" rx="2.2" ry="1.4" transform="rotate(25 18.5 17.5)" fill="' + (silhouette ? c2 : '#9E8BC2') + '"/>'
@@ -9858,7 +10258,7 @@ svg.em-svg {
         break;
       }
       case 'lilyvalley':
-        body = '<path d="M13 30 C12 20 14 10 21 8" stroke="' + stemStroke + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+        body = '<path d="M13 30 C12 20 14 10 21 8" stroke="' + stemStroke + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
           + '<path d="M12 28 C8 22 9 14 13 12 C14 18 14 24 12 28 Z" fill="' + leafFill + '"/>'
           + '<path d="M15 13 C15 10.5 19 10.5 19 13 L19.8 15.5 H14.2 Z" fill="' + (silhouette ? c1 : '#FFFDF9') + '" stroke="' + (silhouette ? c2 : '#D8CEC2') + '" stroke-width="0.8"/>'
           + '<path d="M18.5 10 C18.5 7.8 22 7.8 22 10 L22.6 12.2 H17.9 Z" fill="' + (silhouette ? c1 : '#FFFDF9') + '" stroke="' + (silhouette ? c2 : '#D8CEC2') + '" stroke-width="0.8"/>'
@@ -9908,8 +10308,8 @@ svg.em-svg {
       }
       case 'wisteria':
       default:
-        body = '<path d="M16 30 V19" stroke="' + stemStroke + '" stroke-width="1.9" stroke-linecap="round"/>'
-          + '<path d="M9 8 Q16 6 23 8" stroke="' + stemStroke + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        body = '<path d="M16 30 V19" stroke="' + stemStroke + '" stroke-width="1.4" stroke-linecap="round"/>'
+          + '<path d="M9 8 Q16 6 23 8" stroke="' + stemStroke + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
           + '<circle cx="12" cy="10" r="2.5" fill="' + (silhouette ? c1 : '#C5B4E3') + '"/>'
           + '<circle cx="16" cy="10" r="2.7" fill="' + (silhouette ? c2 : '#B29ED9') + '"/>'
           + '<circle cx="20" cy="10" r="2.5" fill="' + (silhouette ? c1 : '#C5B4E3') + '"/>'
@@ -9949,12 +10349,12 @@ svg.em-svg {
           + '<path d="M16 16 C20 9 27 9 26 15 C25 19 20 19 16 16 Z" fill="#E6A4B5"/>'
           + '<path d="M16 16 C12 18 8 23 11 25 C14 26 16 21 16 16 Z" fill="#C76D85" fill-opacity="0.8"/>'
           + '<path d="M16 16 C20 18 24 23 21 25 C18 26 16 21 16 16 Z" fill="#C76D85" fill-opacity="0.8"/>'
-          + '<line x1="16" y1="11" x2="16" y2="23" stroke="#59474D" stroke-width="1.5" stroke-linecap="round"/></svg>';
+          + '<line x1="16" y1="11" x2="16" y2="23" stroke="#59474D" stroke-width="1.25" stroke-linecap="round"/></svg>';
       case 'watering':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
           + '<rect x="10" y="13" width="12" height="10" rx="2.5" fill="#96B8A2" stroke="#5C836B" stroke-width="1.2"/>'
-          + '<path d="M10 15 C6 15 6 21 10 21" fill="none" stroke="#5C836B" stroke-width="1.6"/>'
-          + '<path d="M22 17 L28 12" stroke="#5C836B" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M10 15 C6 15 6 21 10 21" fill="none" stroke="#5C836B" stroke-width="1.3"/>'
+          + '<path d="M22 17 L28 12" stroke="#5C836B" stroke-width="1.45" stroke-linecap="round"/>'
           + '<circle cx="28.5" cy="11.5" r="1.8" fill="#B9D8C5"/></svg>';
       case 'stones':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
@@ -9963,21 +10363,21 @@ svg.em-svg {
           + '<ellipse cx="15" cy="13" rx="3.4" ry="2.2" fill="#D9CFC3" stroke="#B6A899" stroke-width="1"/></svg>';
       case 'lantern':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
-          + '<path d="M16 5 L16 8" stroke="#8C7466" stroke-width="1.6" stroke-linecap="round"/>'
+          + '<path d="M16 5 L16 8" stroke="#8C7466" stroke-width="1.3" stroke-linecap="round"/>'
           + '<rect x="11" y="9" width="10" height="13" rx="4" fill="#FBE5A9" stroke="#C79647" stroke-width="1.2"/>'
           + '<circle cx="16" cy="15.5" r="2.6" fill="#FFF9E6"/>'
-          + '<line x1="12" y1="24" x2="20" y2="24" stroke="#8C7466" stroke-width="1.6" stroke-linecap="round"/></svg>';
+          + '<line x1="12" y1="24" x2="20" y2="24" stroke="#8C7466" stroke-width="1.3" stroke-linecap="round"/></svg>';
       case 'bench':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
           + '<rect x="6" y="13" width="20" height="3.2" rx="1.2" fill="#C9A27E" stroke="#8C6B4F" stroke-width="0.9"/>'
           + '<rect x="5" y="18" width="22" height="3.4" rx="1.2" fill="#B88D68" stroke="#8C6B4F" stroke-width="0.9"/>'
-          + '<line x1="8" y1="21.5" x2="8" y2="26.5" stroke="#8C6B4F" stroke-width="1.8" stroke-linecap="round"/>'
-          + '<line x1="24" y1="21.5" x2="24" y2="26.5" stroke="#8C6B4F" stroke-width="1.8" stroke-linecap="round"/></svg>';
+          + '<line x1="8" y1="21.5" x2="8" y2="26.5" stroke="#8C6B4F" stroke-width="1.4" stroke-linecap="round"/>'
+          + '<line x1="24" y1="21.5" x2="24" y2="26.5" stroke="#8C6B4F" stroke-width="1.4" stroke-linecap="round"/></svg>';
       case 'teatable':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
           + '<ellipse cx="16" cy="17" rx="10" ry="3.2" fill="#DFC9B4" stroke="#9B7E65" stroke-width="1.1"/>'
-          + '<line x1="11" y1="19.5" x2="9" y2="26.5" stroke="#9B7E65" stroke-width="1.6" stroke-linecap="round"/>'
-          + '<line x1="21" y1="19.5" x2="23" y2="26.5" stroke="#9B7E65" stroke-width="1.6" stroke-linecap="round"/>'
+          + '<line x1="11" y1="19.5" x2="9" y2="26.5" stroke="#9B7E65" stroke-width="1.3" stroke-linecap="round"/>'
+          + '<line x1="21" y1="19.5" x2="23" y2="26.5" stroke="#9B7E65" stroke-width="1.3" stroke-linecap="round"/>'
           + '<path d="M13.5 12.5 H18.5 V15.5 A2.5 2.5 0 0 1 13.5 15.5 Z" fill="#F8E8EC" stroke="#C76D85" stroke-width="1"/></svg>';
       case 'memoryjar_decor':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
@@ -9986,14 +10386,14 @@ svg.em-svg {
           + '<polygon points="16,13.5 17.2,16.2 20,16.5 17.9,18.4 18.5,21.2 16,19.7 13.5,21.2 14.1,18.4 12,16.5 14.8,16.2" fill="#F6D889"/></svg>';
       case 'windchime':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
-          + '<path d="M9 8 H23" stroke="#8C7466" stroke-width="1.8" stroke-linecap="round"/>'
-          + '<line x1="12" y1="8" x2="12" y2="19" stroke="#9DB8A7" stroke-width="1.6" stroke-linecap="round"/>'
-          + '<line x1="16" y1="8" x2="16" y2="23" stroke="#B8ABD3" stroke-width="1.6" stroke-linecap="round"/>'
-          + '<line x1="20" y1="8" x2="20" y2="17" stroke="#E6A4B5" stroke-width="1.6" stroke-linecap="round"/>'
+          + '<path d="M9 8 H23" stroke="#8C7466" stroke-width="1.4" stroke-linecap="round"/>'
+          + '<line x1="12" y1="8" x2="12" y2="19" stroke="#9DB8A7" stroke-width="1.3" stroke-linecap="round"/>'
+          + '<line x1="16" y1="8" x2="16" y2="23" stroke="#B8ABD3" stroke-width="1.3" stroke-linecap="round"/>'
+          + '<line x1="20" y1="8" x2="20" y2="17" stroke="#E6A4B5" stroke-width="1.3" stroke-linecap="round"/>'
           + '<circle cx="16" cy="25.5" r="2.2" fill="#F2DB9F"/></svg>';
       case 'mailbox':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
-          + '<line x1="16" y1="18" x2="16" y2="27" stroke="#8C6B4F" stroke-width="2" stroke-linecap="round"/>'
+          + '<line x1="16" y1="18" x2="16" y2="27" stroke="#8C6B4F" stroke-width="1.45" stroke-linecap="round"/>'
           + '<path d="M8 18 V12 A5 5 0 0 1 13 7 H19 A5 5 0 0 1 24 12 V18 Z" fill="#E6A4B5" stroke="#B55B73" stroke-width="1.1"/>'
           + '<path d="M21 10 V14 L24 12.5" fill="none" stroke="#FFFDF9" stroke-width="1.3" stroke-linecap="round"/></svg>';
       case 'sundial':
@@ -10006,7 +10406,7 @@ svg.em-svg {
           + '<ellipse cx="16.5" cy="20" rx="8.5" ry="5.5" fill="#EAC7AD" stroke="#AE8365" stroke-width="1.1"/>'
           + '<circle cx="11.5" cy="17" r="4" fill="#EAC7AD" stroke="#AE8365" stroke-width="1"/>'
           + '<path d="M8.8 14.2 L9.5 11 L11.8 13.4 M12.5 13.4 L14.5 11 L14.8 14.2" fill="#E6A4B5" stroke="#AE8365" stroke-width="0.9"/>'
-          + '<path d="M24 21 Q27.5 19 26.5 16" fill="none" stroke="#AE8365" stroke-width="1.6" stroke-linecap="round"/></svg>';
+          + '<path d="M24 21 Q27.5 19 26.5 16" fill="none" stroke="#AE8365" stroke-width="1.3" stroke-linecap="round"/></svg>';
       case 'birdhouse':
       default:
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
@@ -10396,6 +10796,208 @@ svg.em-svg {
     }
   }
 
+  /* ---------- Shared Percentage, Button Sync, Metric Bars & Interactive Tooltips ---------- */
+  function clampPct(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return 0;
+    if (n > 100) return 100;
+    return n;
+  }
+
+  function syncActiveButtons(container, dataAttr, activeValue, opts) {
+    if (!container) return;
+    var cls = (opts && opts.activeClass) || 'on';
+    var ariaAttr = opts && opts.ariaAttr;
+    Array.prototype.forEach.call(container.querySelectorAll('button'), function (b) {
+      var val = b.getAttribute('data-' + dataAttr);
+      if (val === null) return;
+      var on = val === String(activeValue);
+      b.classList.toggle(cls, on);
+      if (ariaAttr) b.setAttribute(ariaAttr, String(on));
+    });
+  }
+
+  var activeTipEl = null;
+
+  function positionTooltip(tip, clientX, clientY, targetEl) {
+    var pad = 10;
+    var vw = global.innerWidth || document.documentElement.clientWidth || 360;
+    var vh = global.innerHeight || document.documentElement.clientHeight || 640;
+    var tw = tip.offsetWidth || 180;
+    var th = tip.offsetHeight || 44;
+
+    var x = clientX;
+    var y = clientY;
+    if ((!x && !y) && targetEl && targetEl.getBoundingClientRect) {
+      var r = targetEl.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top;
+    }
+
+    var left = Math.max(pad, Math.min(vw - tw - pad, x - tw / 2));
+    var top = y - th - 12;
+    if (top < pad) {
+      var rect = targetEl && targetEl.getBoundingClientRect ? targetEl.getBoundingClientRect() : null;
+      top = Math.min(vh - th - pad, (rect ? rect.bottom : y) + 10);
+    }
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+
+  function showTooltip(title, body, clientX, clientY, targetEl) {
+    var tip = $('chartTooltip');
+    if (!tip) return;
+    if (!title && !body) return;
+    tip.innerHTML = '';
+    if (title) {
+      var st = document.createElement('strong');
+      st.textContent = title;
+      tip.appendChild(st);
+    }
+    if (body) {
+      var sp = document.createElement('span');
+      sp.textContent = body;
+      tip.appendChild(sp);
+    }
+    tip.setAttribute('aria-hidden', 'false');
+    tip.classList.add('on');
+    positionTooltip(tip, clientX, clientY, targetEl);
+  }
+
+  function hideTooltip() {
+    var tip = $('chartTooltip');
+    if (activeTipEl) {
+      activeTipEl.classList.remove('active');
+      activeTipEl = null;
+    }
+    if (!tip) return;
+    tip.classList.remove('on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  var tooltipsBound = false;
+  function initTooltips() {
+    if (tooltipsBound) return;
+    tooltipsBound = true;
+
+    function findTipTarget(node) {
+      return node && node.closest ? node.closest('[data-tip-title],[data-tip-body]') : null;
+    }
+
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'touch') return;
+      var el = findTipTarget(e.target);
+      if (!el) return;
+      if (activeTipEl && activeTipEl !== el) activeTipEl.classList.remove('active');
+      activeTipEl = el;
+      el.classList.add('active');
+      showTooltip(el.getAttribute('data-tip-title'), el.getAttribute('data-tip-body'), e.clientX, e.clientY, el);
+    });
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !activeTipEl) return;
+      var tip = $('chartTooltip');
+      if (tip && tip.classList.contains('on')) {
+        positionTooltip(tip, e.clientX, e.clientY, activeTipEl);
+      }
+    });
+
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType === 'touch' || !activeTipEl) return;
+      var next = findTipTarget(e.relatedTarget);
+      if (next !== activeTipEl) hideTooltip();
+    });
+
+    document.addEventListener('focusin', function (e) {
+      var el = findTipTarget(e.target);
+      if (!el) return;
+      activeTipEl = el;
+      el.classList.add('active');
+      showTooltip(el.getAttribute('data-tip-title'), el.getAttribute('data-tip-body'), 0, 0, el);
+    });
+
+    document.addEventListener('focusout', function () {
+      hideTooltip();
+    });
+
+    document.addEventListener('click', function (e) {
+      var el = findTipTarget(e.target);
+      if (!el) {
+        hideTooltip();
+        return;
+      }
+      if (activeTipEl === el && $('chartTooltip') && $('chartTooltip').classList.contains('on')) {
+        hideTooltip();
+        return;
+      }
+      if (activeTipEl) activeTipEl.classList.remove('active');
+      activeTipEl = el;
+      el.classList.add('active');
+      showTooltip(el.getAttribute('data-tip-title'), el.getAttribute('data-tip-body'), e.clientX, e.clientY, el);
+    });
+
+    global.addEventListener('scroll', hideTooltip, { passive: true });
+    global.addEventListener('resize', hideTooltip, { passive: true });
+  }
+
+  function renderMetricBars(container, items, opts) {
+    if (!container) return;
+    opts = opts || {};
+    container.innerHTML = '';
+    if (!items || !items.length || items.every(function (x) { return !x.count; })) {
+      var emp = document.createElement('div');
+      emp.className = 'chart-empty';
+      emp.textContent = opts.emptyMsg || '';
+      container.appendChild(emp);
+      return;
+    }
+
+    var reduced = document.documentElement.getAttribute('data-reduced-motion') === 'true';
+    var fills = [];
+
+    items.forEach(function (item) {
+      var pct = clampPct(item.pct);
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.tabIndex = 0;
+      row.setAttribute('data-tip-title', item.label);
+      row.setAttribute('data-tip-body', item.tooltip || item.valueText || (pct + '%'));
+
+      var head = document.createElement('div');
+      head.className = 'bar-row-head';
+      var l = document.createElement('span');
+      l.textContent = item.label;
+      var r = document.createElement('strong');
+      r.textContent = item.valueText || (pct + '%');
+      head.append(l, r);
+
+      var track = document.createElement('div');
+      track.className = 'bar-row-track';
+      track.setAttribute('role', 'progressbar');
+      track.setAttribute('aria-valuemin', '0');
+      track.setAttribute('aria-valuemax', '100');
+      track.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+      var fill = document.createElement('div');
+      fill.className = 'bar-row-fill' + (opts.fillClass ? ' ' + opts.fillClass : '');
+      if (item.color) fill.style.background = item.color;
+      fill.style.width = reduced ? pct + '%' : '0%';
+      track.appendChild(fill);
+      fills.push({ el: fill, pct: pct });
+
+      row.append(head, track);
+      container.appendChild(row);
+    });
+
+    if (!reduced && typeof global.requestAnimationFrame === 'function') {
+      global.requestAnimationFrame(function () {
+        global.requestAnimationFrame(function () {
+          fills.forEach(function (f) { f.el.style.width = f.pct + '%'; });
+        });
+      });
+    }
+  }
+
   CNN.UI = {
     $: $,
     renderTitle: renderTitle,
@@ -10409,7 +11011,13 @@ svg.em-svg {
     initModalAccessibility: initModalAccessibility,
     showConfirm: showConfirm,
     initConfirm: initConfirm,
-    trySendGentleNotification: trySendGentleNotification
+    trySendGentleNotification: trySendGentleNotification,
+    clampPct: clampPct,
+    syncActiveButtons: syncActiveButtons,
+    showTooltip: showTooltip,
+    hideTooltip: hideTooltip,
+    initTooltips: initTooltips,
+    renderMetricBars: renderMetricBars
   };
 })(window);
 
@@ -10444,38 +11052,56 @@ svg.em-svg {
     var gLbl = $('ovGoalLabel');
     var gStat = $('ovGoalStat');
     var gFill = $('ovGoalFill');
+    var gTrack = gFill && gFill.parentElement;
     var gNote = $('ovGoalCriteria');
     var isReduction = S.goalConfig && S.goalConfig.mode === 'reduction';
+    var goalPct = isReduction
+      ? UI.clampPct(wk.pct)
+      : UI.clampPct(Math.round((wk.clean / 7) * 100));
 
     gWrap.hidden = false;
     if (isReduction) {
       gLbl.textContent = I.t('ov.goalReductionLabel');
-      gStat.textContent = I.t('ov.goalReductionStat', { clean: wk.clean, target: wk.target, pct: wk.pct });
-      gFill.style.width = wk.pct + '%';
+      gStat.textContent = I.t('ov.goalReductionStat', { clean: wk.clean, target: wk.target, pct: goalPct });
       gNote.textContent = S.goalConfig.criteria
         ? S.goalConfig.criteria
         : I.t(wk.reached ? 'ov.goalReductionReached' : 'ov.goalReductionHint');
     } else {
       gLbl.textContent = I.t('ov.goalCessationLabel');
       gStat.textContent = I.t('ov.goalCessationStat', { clean: wk.clean });
-      gFill.style.width = Math.round((wk.clean / 7) * 100) + '%';
       gNote.textContent = S.goalConfig.criteria
         ? S.goalConfig.criteria
         : I.t('ov.goalCessationHint');
     }
+    gFill.style.width = goalPct + '%';
+    if (gTrack) {
+      gTrack.setAttribute('role', 'progressbar');
+      gTrack.setAttribute('aria-valuemin', '0');
+      gTrack.setAttribute('aria-valuemax', '100');
+      gTrack.setAttribute('aria-valuenow', String(Math.round(goalPct)));
+    }
+    gWrap.setAttribute('data-tip-title', gLbl.textContent);
+    gWrap.setAttribute('data-tip-body', gStat.textContent + ' (' + Math.round(goalPct) + '%)');
 
-    // Urge Logs Insight (mapped from canonical storage keys)
+    // Urge Logs Insight (canonicalized so VI + EN entries merge cleanly)
     var uEl = $('urgeStat');
     uEl.innerHTML = '';
     if (S.urgeLogs.length) {
-      var tr = A.topKey(S.urgeLogs, 'r');
-      var sameR = S.urgeLogs.filter(function (x) { return x.r === tr; });
-      var tp = A.topKey(sameR, 'p');
-      var b1 = document.createElement('b');
-      var b2 = document.createElement('b');
-      b1.textContent = I.reasonLabel(tr);
-      b2.textContent = I.periodLabel(tp);
-      uEl.append(I.t('ov.urgeInsightPrefix'), b1, I.t('ov.urgeInsightMid'), b2);
+      var canonLogs = S.urgeLogs.map(function (x) {
+        return { r: I.canonReason(x.r), p: I.canonPeriod(x.p) };
+      }).filter(function (x) { return x.r && x.p; });
+      if (canonLogs.length) {
+        var tr = A.topKey(canonLogs, 'r');
+        var sameR = canonLogs.filter(function (x) { return x.r === tr; });
+        var tp = A.topKey(sameR, 'p');
+        var b1 = document.createElement('b');
+        var b2 = document.createElement('b');
+        b1.textContent = I.reasonLabel(tr);
+        b2.textContent = I.periodLabel(tp);
+        uEl.append(I.t('ov.urgeInsightPrefix'), b1, I.t('ov.urgeInsightMid'), b2);
+      } else {
+        uEl.textContent = I.t('ov.urgeInsightEmpty');
+      }
     } else {
       uEl.textContent = I.t('ov.urgeInsightEmpty');
     }
@@ -10504,14 +11130,18 @@ svg.em-svg {
 
     var reached = C.MILESTONES.filter(function (m) { return !!achievedSet[m]; });
     var top = reached.length ? reached[reached.length - 1] : 0;
+    var effBest = Math.max(s.best, top);
 
     Array.prototype.slice.call(ms.querySelectorAll('.ms-node')).forEach(function (x) { x.remove(); });
     C.MILESTONES.forEach(function (m, i) {
       var lit = !!achievedSet[m];
       var isNew = lit && S.msSeen !== null && m > S.msSeen;
+      var pctToNode = UI.clampPct(Math.round((Math.min(effBest, m) / m) * 100));
       var d = document.createElement('div');
       d.className = 'ms-node' + (lit ? ' lit' : '') + (isNew ? ' new' : '');
-      d.title = I.t(lit ? 'ov.msReachedTitle' : 'ov.msUpcomingTitle', { m: m });
+      d.tabIndex = 0;
+      d.setAttribute('data-tip-title', I.t(lit ? 'ov.msReachedTitle' : 'ov.msUpcomingTitle', { m: m }));
+      d.setAttribute('data-tip-body', Math.min(effBest, m) + '/' + m + ' (' + pctToNode + '%)');
       var ic = document.createElement('i');
       ic.textContent = C.MILESTONE_ICONS[i];
       var sp = document.createElement('span');
@@ -10520,8 +11150,23 @@ svg.em-svg {
       ms.appendChild(d);
     });
 
-    var idx = reached.length - 1;
-    $('msFill').style.width = idx > 0 ? 'calc((100% - 40px) * ' + (idx / (C.MILESTONES.length - 1)) + ')' : '0';
+    // Continuous piecewise interpolation across milestone track nodes [3, 7, 14, 30]
+    var segCount = Math.max(1, C.MILESTONES.length - 1);
+    var fillFrac = 0;
+    if (effBest >= C.MILESTONES[C.MILESTONES.length - 1]) {
+      fillFrac = 1;
+    } else if (effBest > C.MILESTONES[0]) {
+      for (var mi = 0; mi < segCount; mi++) {
+        var lo = C.MILESTONES[mi];
+        var hi = C.MILESTONES[mi + 1];
+        if (effBest >= lo && effBest <= hi) {
+          fillFrac = (mi + (effBest - lo) / Math.max(1, hi - lo)) / segCount;
+          break;
+        }
+      }
+    }
+    fillFrac = Math.max(0, Math.min(1, fillFrac));
+    $('msFill').style.width = fillFrac > 0 ? 'calc((100% - 40px) * ' + fillFrac.toFixed(4) + ')' : '0';
 
     var next = C.MILESTONES.filter(function (m) { return !achievedSet[m]; })[0];
     $('msNote').textContent = next
@@ -10954,6 +11599,43 @@ svg.em-svg {
     }
   }
 
+  function renderMonthPicker(app) {
+    var mSel = $('calMonthSelect');
+    var ySel = $('calYearSelect');
+    if (!mSel || !ySel) return;
+
+    var y = viewMonth.getFullYear();
+    var m = viewMonth.getMonth();
+    var months = I.data('monthsFull');
+
+    mSel.innerHTML = '';
+    months.forEach(function (label, idx) {
+      var opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = label;
+      mSel.appendChild(opt);
+    });
+    mSel.value = String(m);
+
+    var curY = new Date().getFullYear();
+    var minY = Math.min(curY - 3, y);
+    var maxY = Math.max(curY + 1, y);
+    Object.keys((app.state && app.state.days) || {}).forEach(function (k) {
+      var ky = Number(k.slice(0, 4));
+      if (ky && ky < minY) minY = ky;
+      if (ky && ky > maxY) maxY = ky;
+    });
+
+    ySel.innerHTML = '';
+    for (var yr = minY; yr <= maxY; yr++) {
+      var yOpt = document.createElement('option');
+      yOpt.value = String(yr);
+      yOpt.textContent = String(yr);
+      ySel.appendChild(yOpt);
+    }
+    ySel.value = String(y);
+  }
+
   function renderGrid(app) {
     var S = app.state;
     var todayK = A.todayKey();
@@ -10961,7 +11643,7 @@ svg.em-svg {
     var m = viewMonth.getMonth();
 
     $('calTitle').textContent = I.monthYear(y, m);
-    $('calMonthPicker').value = y + '-' + A.pad(m + 1);
+    renderMonthPicker(app);
 
     var g = $('calGrid');
     g.innerHTML = '';
@@ -11083,13 +11765,16 @@ svg.em-svg {
       selectedDate = A.todayKey();
       render(app);
     });
-    $('calMonthPicker').addEventListener('change', function () {
-      var parts = this.value.split('-');
-      if (parts.length === 2) {
-        viewMonth = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+    function onMonthYearChange() {
+      var yr = Number($('calYearSelect').value);
+      var mo = Number($('calMonthSelect').value);
+      if (isFinite(yr) && isFinite(mo)) {
+        viewMonth = new Date(yr, mo, 1);
         render(app);
       }
-    });
+    }
+    $('calMonthSelect').addEventListener('change', onMonthYearChange);
+    $('calYearSelect').addEventListener('change', onMonthYearChange);
 
     Array.prototype.forEach.call($('calFilters').querySelectorAll('button'), function (b) {
       if (!b.dataset.filter) return;
@@ -11148,11 +11833,7 @@ svg.em-svg {
 
   function setSubTab(tab, app) {
     activeSubTab = tab === 'reflection' ? 'reflection' : 'dashboard';
-    Array.prototype.forEach.call($('analyticsSubTabs').querySelectorAll('button'), function (b) {
-      var on = b.dataset.antab === activeSubTab;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', String(on));
-    });
+    UI.syncActiveButtons($('analyticsSubTabs'), 'antab', activeSubTab, { ariaAttr: 'aria-selected' });
     $('analyticsTabDashboard').hidden = activeSubTab !== 'dashboard';
     $('analyticsTabReflection').hidden = activeSubTab !== 'reflection';
     if (app) render(app);
@@ -11162,47 +11843,86 @@ svg.em-svg {
     return dt.getFullYear() + '-' + A.pad(dt.getMonth() + 1);
   }
 
+  function escAttr(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
   /* ==========================================================================
-     SUB-TAB 1: ANALYTICS DASHBOARD (Preserved 100%)
+     SUB-TAB 1: ANALYTICS DASHBOARD (Single Source of Truth Charts & Radar)
      ========================================================================== */
+  function animateBars(container) {
+    if (!container) return;
+    var reduced = document.documentElement.getAttribute('data-reduced-motion') === 'true';
+    var rects = container.querySelectorAll('.chart-bar-rect');
+    if (reduced || !rects.length || typeof global.requestAnimationFrame !== 'function') return;
+    Array.prototype.forEach.call(rects, function (r) {
+      r.style.transform = 'scaleY(0)';
+    });
+    global.requestAnimationFrame(function () {
+      global.requestAnimationFrame(function () {
+        Array.prototype.forEach.call(rects, function (r) {
+          r.style.transform = 'scaleY(1)';
+        });
+      });
+    });
+  }
+
   function svgBarChart(series, valueKey, maxVal, colorVar, ariaLabel) {
     var w = 480;
-    var h = 190;
-    var padL = 28;
+    var h = 194;
+    var padL = 30;
     var padR = 14;
-    var padT = 18;
+    var padT = 20;
     var padB = 34;
     var plotW = w - padL - padR;
     var plotH = h - padT - padB;
+    var safeMax = Math.max(1, Number(maxVal) || 1);
     var step = plotW / Math.max(1, series.length);
-    var barW = Math.min(34, step * 0.56);
+    var barW = Math.min(34, step * 0.54);
 
     var grid = '';
     [0, 0.5, 1].forEach(function (frac) {
       var y = padT + plotH * (1 - frac);
-      var lbl = Math.round(maxVal * frac);
-      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--line)" stroke-dasharray="3 3"/>'
-        + '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + lbl + '</text>';
+      var lbl = Math.round(safeMax * frac);
+      var dash = frac === 0 ? '' : ' stroke-dasharray="3 3"';
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-width="1"' + dash + ' vector-effect="non-scaling-stroke"/>'
+        + '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + lbl + '</text>';
     });
 
     var bars = '';
     series.forEach(function (item, i) {
-      var val = item[valueKey] || 0;
-      var bh = maxVal > 0 ? Math.max(val > 0 ? 4 : 0, (val / maxVal) * plotH) : 0;
+      var val = Math.max(0, Number(item[valueKey]) || 0);
+      var itemCap = item.maxDays || safeMax;
+      var ratio = Math.max(0, Math.min(1, val / safeMax));
+      var bh = ratio * plotH;
       var x = padL + i * step + (step - barW) / 2;
       var y = padT + plotH - bh;
-      var tip = I.t('an.barTooltip', { label: item.fullLabel || item.label, val: val, rec: item.recorded });
-      bars += '<g>'
-        + '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="6" fill="' + colorVar + '">'
-        + '<title>' + tip + '</title>'
-        + '</rect>';
-      if (val > 0) {
-        bars += '<text x="' + (x + barW / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">' + val + '</text>';
+      var hitX = padL + i * step + 2;
+      var hitW = Math.max(16, step - 4);
+      var tipTitle = item.fullLabel || item.label;
+      var tipBody = I.t('an.barTooltipRich', {
+        val: val,
+        max: itemCap,
+        rec: item.recorded || 0,
+        rate: item.rate || 0
+      });
+
+      bars += '<g class="chart-hit" tabindex="0" role="graphics-symbol" aria-label="' + escAttr(tipTitle + ': ' + tipBody) + '" data-tip-title="' + escAttr(tipTitle) + '" data-tip-body="' + escAttr(tipBody) + '">'
+        + '<rect x="' + hitX.toFixed(1) + '" y="' + padT + '" width="' + hitW.toFixed(1) + '" height="' + (plotH + padB - 6) + '" fill="transparent"/>';
+      if (bh > 0) {
+        bars += '<rect class="chart-bar-rect" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + Math.min(5, bh / 2).toFixed(1) + '" fill="' + colorVar + '"/>'
+          + '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + Math.max(12, y - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">' + val + '</text>';
+      } else {
+        bars += '<line x1="' + (x + 2).toFixed(1) + '" y1="' + (padT + plotH).toFixed(1) + '" x2="' + (x + barW - 2).toFixed(1) + '" y2="' + (padT + plotH).toFixed(1) + '" stroke="var(--line-strong)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>';
       }
-      bars += '<text x="' + (x + barW / 2) + '" y="' + (h - 12) + '" text-anchor="middle" font-size="10.5" fill="var(--muted)">' + item.label + '</text></g>';
+      bars += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 11) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + escAttr(item.label) + '</text></g>';
     });
 
-    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + ariaLabel + '">' + grid + bars + '</svg>';
+    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escAttr(ariaLabel) + '">' + grid + bars + '</svg>';
   }
 
   function svgTrendChart(points) {
@@ -11212,8 +11932,8 @@ svg.em-svg {
     }
 
     var w = 480;
-    var h = 185;
-    var padL = 34;
+    var h = 190;
+    var padL = 36;
     var padR = 16;
     var padT = 18;
     var padB = 34;
@@ -11223,28 +11943,40 @@ svg.em-svg {
     var grid = '';
     [0, 50, 100].forEach(function (val) {
       var y = padT + plotH * (1 - val / 100);
-      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--line)" stroke-dasharray="3 3"/>'
-        + '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + val + '%</text>';
+      var dash = val === 0 ? '' : ' stroke-dasharray="3 3"';
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-width="1"' + dash + ' vector-effect="non-scaling-stroke"/>'
+        + '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + val + '%</text>';
     });
 
     var coords = [];
     points.forEach(function (p, i) {
       if (p.rate === null) return;
+      var clampedRate = UI.clampPct(p.rate);
       var x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
-      var y = padT + plotH * (1 - p.rate / 100);
-      coords.push({ x: x, y: y, label: p.label, rate: p.rate });
+      var y = padT + plotH * (1 - clampedRate / 100);
+      coords.push({
+        x: x,
+        y: y,
+        label: p.label,
+        rate: clampedRate,
+        clean: p.clean || 0,
+        recorded: p.recorded || 0
+      });
     });
 
     var pathD = coords.map(function (c, idx) {
       return (idx === 0 ? 'M' : 'L') + c.x.toFixed(1) + ' ' + c.y.toFixed(1);
     }).join(' ');
 
-    var areaD = pathD + ' L' + coords[coords.length - 1].x.toFixed(1) + ' ' + (padT + plotH)
-      + ' L' + coords[0].x.toFixed(1) + ' ' + (padT + plotH) + ' Z';
+    var areaD = pathD + ' L' + coords[coords.length - 1].x.toFixed(1) + ' ' + (padT + plotH).toFixed(1)
+      + ' L' + coords[0].x.toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' Z';
 
     var dots = coords.map(function (c) {
-      return '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4" fill="var(--card)" stroke="var(--sage)" stroke-width="2.2">'
-        + '<title>' + I.t('an.trendTooltip', { label: c.label, rate: c.rate }) + '</title></circle>';
+      var tipBody = I.t('an.trendTooltipRich', { rate: c.rate, clean: c.clean, rec: c.recorded });
+      return '<g class="chart-hit" tabindex="0" role="graphics-symbol" aria-label="' + escAttr(c.label + ': ' + tipBody) + '" data-tip-title="' + escAttr(c.label) + '" data-tip-body="' + escAttr(tipBody) + '">'
+        + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="12" fill="transparent"/>'
+        + '<circle class="chart-dot" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="var(--card)" stroke="var(--sage)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>'
+        + '</g>';
     }).join('');
 
     var xLabels = '';
@@ -11252,57 +11984,130 @@ svg.em-svg {
     points.forEach(function (p, i) {
       if (i % labelStep === 0 || i === points.length - 1) {
         var x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
-        xLabels += '<text x="' + x.toFixed(1) + '" y="' + (h - 12) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + p.label + '</text>';
+        xLabels += '<text x="' + x.toFixed(1) + '" y="' + (h - 11) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + escAttr(p.label) + '</text>';
       }
     });
 
-    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + I.t('an.trendAria') + '">'
+    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escAttr(I.t('an.trendAria')) + '">'
       + grid
-      + '<path d="' + areaD + '" fill="var(--sage-tint)" fill-opacity="0.75"/>'
-      + '<path d="' + pathD + '" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="' + areaD + '" fill="var(--sage-tint)" fill-opacity="0.72"/>'
+      + '<path class="chart-trend-line" d="' + pathD + '" fill="none" stroke="var(--sage)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
       + dots + xLabels + '</svg>';
   }
 
-  function renderBarList(container, items, fillClass, emptyMsg) {
-    container.innerHTML = '';
-    if (!items.length || items.every(function (x) { return !x.count; })) {
-      var emp = document.createElement('div');
-      emp.className = 'chart-empty';
-      emp.textContent = emptyMsg;
-      container.appendChild(emp);
-      return;
+  function svgRadarChart(axes) {
+    var w = 340;
+    var h = 276;
+    var cx = 170;
+    var cy = 138;
+    var maxR = 88;
+    var n = axes.length;
+
+    function pt(index, frac, radiusOffset) {
+      var ang = -Math.PI / 2 + (index * 2 * Math.PI) / n;
+      var r = Math.max(0, Math.min(1, frac)) * maxR + (radiusOffset || 0);
+      return { x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r };
     }
 
-    items.forEach(function (item) {
-      var row = document.createElement('div');
-      row.className = 'bar-row';
-      var head = document.createElement('div');
-      head.className = 'bar-row-head';
-      var l = document.createElement('span');
-      l.textContent = item.label;
-      var r = document.createElement('strong');
-      r.textContent = I.t('an.timesCount', { n: item.count, pct: item.pct });
-      head.append(l, r);
-
-      var track = document.createElement('div');
-      track.className = 'bar-row-track';
-      var fill = document.createElement('div');
-      fill.className = 'bar-row-fill' + (fillClass ? ' ' + fillClass : '');
-      fill.style.width = item.pct + '%';
-      track.appendChild(fill);
-
-      row.append(head, track);
-      container.appendChild(row);
+    var rings = '';
+    [0.25, 0.5, 0.75, 1].forEach(function (lvl) {
+      var pts = [];
+      for (var i = 0; i < n; i++) {
+        var p = pt(i, lvl);
+        pts.push(p.x.toFixed(1) + ',' + p.y.toFixed(1));
+      }
+      var dash = lvl === 1 ? '' : ' stroke-dasharray="2.5 3"';
+      rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="var(--line)" stroke-width="1"' + dash + ' vector-effect="non-scaling-stroke"/>';
     });
+
+    var spokes = '';
+    var labels = '';
+    var polyPts = [];
+    var vertices = '';
+    var hasAny = false;
+
+    axes.forEach(function (ax, i) {
+      var val = UI.clampPct(ax.value);
+      if (val > 0) hasAny = true;
+      var outer = pt(i, 1);
+      var lblP = pt(i, 1, 22);
+      var vp = pt(i, val / 100);
+      polyPts.push(vp.x.toFixed(1) + ',' + vp.y.toFixed(1));
+
+      spokes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + outer.x.toFixed(1) + '" y2="' + outer.y.toFixed(1) + '" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+
+      var anchor = Math.abs(lblP.x - cx) < 10 ? 'middle' : (lblP.x > cx ? 'start' : 'end');
+      var dy = lblP.y < cy - maxR * 0.7 ? -2 : (lblP.y > cy + maxR * 0.7 ? 10 : 3.5);
+      labels += '<text class="chart-axis-lbl" x="' + lblP.x.toFixed(1) + '" y="' + (lblP.y + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="500" fill="var(--ink-soft)">' + escAttr(ax.label) + '</text>';
+
+      var tipBody = val + '% (' + ax.detail + ')';
+      vertices += '<g class="chart-hit" tabindex="0" role="graphics-symbol" aria-label="' + escAttr(ax.label + ': ' + tipBody) + '" data-tip-title="' + escAttr(ax.label) + '" data-tip-body="' + escAttr(tipBody) + '">'
+        + '<circle cx="' + vp.x.toFixed(1) + '" cy="' + vp.y.toFixed(1) + '" r="13" fill="transparent"/>'
+        + '<circle class="chart-dot" cx="' + vp.x.toFixed(1) + '" cy="' + vp.y.toFixed(1) + '" r="3.4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>'
+        + '</g>';
+    });
+
+    var scaleTicks = '<text x="' + (cx + 4) + '" y="' + (cy - maxR * 0.5 + 3).toFixed(1) + '" font-size="9" fill="var(--muted)">50%</text>'
+      + '<text x="' + (cx + 4) + '" y="' + (cy - maxR + 3).toFixed(1) + '" font-size="9" fill="var(--muted)">100%</text>';
+
+    var dataShape = hasAny
+      ? '<polygon class="chart-radar-poly" points="' + polyPts.join(' ') + '" fill="var(--accent-tint)" fill-opacity="0.72" stroke="var(--accent)" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+      : '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="var(--accent-soft)"/>';
+
+    return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escAttr(I.t('an.radarAria')) + '">'
+      + rings + spokes + scaleTicks + dataShape + vertices + labels + '</svg>';
+  }
+
+  function renderRadar(axes) {
+    var chartEl = $('chartRadar');
+    var legEl = $('radarLegend');
+    var badgeEl = $('radarAvgBadge');
+    if (!chartEl || !legEl) return;
+
+    var avg = axes.length
+      ? Math.round(axes.reduce(function (sum, a) { return sum + UI.clampPct(a.value); }, 0) / axes.length)
+      : 0;
+    if (badgeEl) badgeEl.textContent = I.t('an.radarAvg', { pct: avg });
+
+    chartEl.innerHTML = svgRadarChart(axes);
+    legEl.innerHTML = '';
+
+    axes.forEach(function (ax) {
+      var val = UI.clampPct(ax.value);
+      var row = document.createElement('div');
+      row.className = 'radar-legend-row';
+      row.tabIndex = 0;
+      row.setAttribute('data-tip-title', ax.label);
+      row.setAttribute('data-tip-body', val + '% (' + ax.detail + ')');
+
+      var nameSp = document.createElement('span');
+      nameSp.textContent = ax.label;
+      var valSt = document.createElement('strong');
+      valSt.textContent = val + '% · ' + ax.detail;
+      row.append(nameSp, valSt);
+      legEl.appendChild(row);
+    });
+  }
+
+  function renderBarList(container, items, fillClass, emptyMsg) {
+    var mapped = (items || []).map(function (item) {
+      var txt = I.t('an.timesCount', { n: item.count, pct: item.pct });
+      return {
+        label: item.label,
+        count: item.count,
+        pct: item.pct,
+        valueText: txt,
+        tooltip: txt
+      };
+    });
+    UI.renderMetricBars(container, mapped, { fillClass: fillClass, emptyMsg: emptyMsg });
   }
 
   function renderDashboard(app) {
     var S = app.state;
     var data = A.computeAnalytics(S, rangePreset, customStart, customEnd);
 
-    Array.prototype.forEach.call($('anRangePills').querySelectorAll('button'), function (b) {
-      b.classList.toggle('on', b.dataset.range === rangePreset);
-    });
+    UI.syncActiveButtons($('anRangePills'), 'range', rangePreset);
     $('anCustomDates').hidden = rangePreset !== 'custom';
     if (!customStart) {
       customStart = data.range.startKey;
@@ -11323,22 +12128,27 @@ svg.em-svg {
     $('kpiConsistency').textContent = data.consistencyRate + '%';
     $('kpiConsistencySub').textContent = I.t('an.kpiConsistencySub', { rec: data.recorded, span: data.totalSpanDays });
 
-    $('kpiRecorded').textContent = data.allTimeRecorded;
+    $('kpiRecorded').textContent = rangePreset === 'all' ? data.allTimeRecorded : data.recorded;
     $('kpiRecordedSub').textContent = I.t('an.kpiRecordedSub', { notes: data.notesInRange, journals: data.journalsInRange });
 
     $('kpiUrgeRate').textContent = data.resistRate !== null ? data.resistRate + '%' : '—';
-    $('kpiUrgeSub').textContent = I.t('an.kpiUrgeSub', { resisted: S.resisted, logs: data.urgesInRange.length });
+    $('kpiUrgeSub').textContent = I.t('an.kpiUrgeSub', { resisted: data.displayResisted, logs: data.urgesInRange.length });
 
-    var maxW = Math.max(7, Math.max.apply(null, data.weeklySeries.map(function (x) { return x.clean; })));
-    $('chartWeekly').innerHTML = svgBarChart(data.weeklySeries, 'clean', maxW, 'var(--accent)', I.t('an.weeklyAria'));
+    var maxW = 7;
+    var weeklyEl = $('chartWeekly');
+    weeklyEl.innerHTML = svgBarChart(data.weeklySeries, 'clean', maxW, 'var(--accent)', I.t('an.weeklyAria'));
+    animateBars(weeklyEl);
 
-    var maxM = Math.max(10, Math.max.apply(null, data.monthlySeries.map(function (x) { return x.clean; })));
-    $('chartMonthly').innerHTML = svgBarChart(data.monthlySeries, 'clean', maxM, 'var(--lavender)', I.t('an.monthlyAria'));
+    var maxM = Math.max.apply(null, data.monthlySeries.map(function (x) { return x.maxDays || 31; }));
+    var monthlyEl = $('chartMonthly');
+    monthlyEl.innerHTML = svgBarChart(data.monthlySeries, 'clean', maxM, 'var(--lavender)', I.t('an.monthlyAria'));
+    animateBars(monthlyEl);
 
     $('chartTrend').innerHTML = svgTrendChart(data.trendPoints);
 
     renderBarList($('chartTimeOfDay'), data.periodBreakdown, 'lavender', I.t('an.timeEmpty'));
     renderBarList($('chartReasons'), data.reasonBreakdown, '', I.t('an.reasonsEmpty'));
+    renderRadar(data.radarAxes);
 
     var bestDow = null;
     var bestScore = -1;
@@ -13426,7 +14236,7 @@ svg.em-svg {
       case 'radiant':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
           + '<circle cx="16" cy="16" r="6.5" fill="#F6C96B" stroke="#C98A42" stroke-width="1.2"/>'
-          + '<g stroke="#D99B4E" stroke-width="1.8" stroke-linecap="round">'
+          + '<g stroke="#D99B4E" stroke-width="1.4" stroke-linecap="round">'
           + '<line x1="16" y1="4.5" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="27.5"/>'
           + '<line x1="4.5" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="27.5" y2="16"/>'
           + '<line x1="8" y1="8" x2="9.8" y2="9.8"/><line x1="22.2" y1="22.2" x2="24" y2="24"/>'
@@ -13437,7 +14247,7 @@ svg.em-svg {
           + '<path d="M8 24 Q15 17 22 11" stroke="#4D7359" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
       case 'grateful':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
-          + '<path d="M16 27 V16" stroke="#6E947A" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M16 27 V16" stroke="#6E947A" stroke-width="1.45" stroke-linecap="round"/>'
           + '<path d="M10 13 C10 20 22 20 22 13 L19.5 7 L16 11 L12.5 7 Z" fill="#E8A9B8" stroke="#C76D85" stroke-width="1.2"/></svg>';
       case 'relieved':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
@@ -13452,12 +14262,12 @@ svg.em-svg {
           + '<path d="M13 17 Q14.5 18.4 16 17 M17.5 17 Q19 18.4 20.5 17" stroke="#6A6170" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>';
       case 'restless':
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
-          + '<path d="M5 13 H19 A2.6 2.6 0 1 0 16.5 10.2 M7 18 H23 A2.5 2.5 0 1 1 20.5 20.8 M9 22.5 H16" stroke="#8A7B5E" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+          + '<path d="M5 13 H19 A2.6 2.6 0 1 0 16.5 10.2 M7 18 H23 A2.5 2.5 0 1 1 20.5 20.8 M9 22.5 H16" stroke="#8A7B5E" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>';
       case 'rainy':
       default:
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
           + '<path d="M8.5 18.5 H23 A3.8 3.8 0 0 0 23.2 11 A5.5 5.5 0 0 0 12.2 10 A4.2 4.2 0 0 0 8.5 18.5 Z" fill="#D5D9EC" stroke="#6E7599" stroke-width="1.2"/>'
-          + '<g stroke="#6E7599" stroke-width="1.5" stroke-linecap="round">'
+          + '<g stroke="#6E7599" stroke-width="1.25" stroke-linecap="round">'
           + '<line x1="12" y1="21.5" x2="11" y2="25"/><line x1="16.5" y1="21.5" x2="15.5" y2="25"/><line x1="21" y1="21.5" x2="20" y2="25"/></g></svg>';
     }
   }
@@ -13577,14 +14387,23 @@ svg.em-svg {
       counts[m] = (counts[m] || 0) + 1;
     });
 
-    var topMood = null;
-    var topN = 0;
-    Object.keys(counts).forEach(function (m) {
-      if (counts[m] >= topN) {
-        topN = counts[m];
-        topMood = m;
-      }
-    });
+    var sortedMoods = C.MOODS.map(function (m) {
+      var n = counts[m.id] || 0;
+      var pct = keys.length ? UI.clampPct(Math.round((n / keys.length) * 100)) : 0;
+      return {
+        id: m.id,
+        em: m.em,
+        label: m.em + ' ' + I.moodLabel(m.id),
+        color: m.color,
+        count: n,
+        pct: pct,
+        valueText: I.t('mood.countDays', { n: n, pct: pct }),
+        tooltip: I.t('mood.countDays', { n: n, pct: pct })
+      };
+    }).filter(function (x) { return x.count > 0; })
+      .sort(function (a, b) { return b.count - a.count; });
+
+    var topMood = sortedMoods.length ? sortedMoods[0].id : null;
 
     $('moodStatTotal').textContent = keys.length;
     $('moodStatMonth').textContent = monthCnt;
@@ -13600,63 +14419,23 @@ svg.em-svg {
       var entry = map[k];
       var dot = document.createElement('div');
       dot.className = 'mood-strip-dot' + (entry ? ' filled' : '');
+      dot.tabIndex = 0;
       if (entry) {
         var meta = moodMeta(entry.mood);
         dot.style.setProperty('--mood-c', meta.color);
         dot.textContent = meta.em;
-        dot.title = I.shortDate(k) + ' · ' + I.moodLabel(entry.mood);
+        dot.setAttribute('data-tip-title', I.shortDate(k));
+        dot.setAttribute('data-tip-body', I.moodLabel(entry.mood) + (entry.note ? ' — ' + entry.note : ''));
       } else {
         dot.textContent = '·';
-        dot.title = I.shortDate(k);
+        dot.setAttribute('data-tip-title', I.shortDate(k));
+        dot.setAttribute('data-tip-body', I.t('status.unmarked'));
       }
       strip.appendChild(dot);
     }
 
-    // Distribution bars
-    var distBox = $('moodDistBars');
-    distBox.innerHTML = '';
-    if (!keys.length) {
-      var emp = document.createElement('div');
-      emp.className = 'chart-empty';
-      emp.textContent = I.t('mood.distEmpty');
-      distBox.appendChild(emp);
-      return;
-    }
-
-    var sortedMoods = C.MOODS.map(function (m) {
-      var n = counts[m.id] || 0;
-      return {
-        id: m.id,
-        em: m.em,
-        color: m.color,
-        count: n,
-        pct: Math.round((n / keys.length) * 100)
-      };
-    }).filter(function (x) { return x.count > 0; })
-      .sort(function (a, b) { return b.count - a.count; });
-
-    sortedMoods.forEach(function (item) {
-      var row = document.createElement('div');
-      row.className = 'bar-row';
-      var head = document.createElement('div');
-      head.className = 'bar-row-head';
-      var l = document.createElement('span');
-      l.textContent = item.em + ' ' + I.moodLabel(item.id);
-      var r = document.createElement('strong');
-      r.textContent = I.t('mood.countDays', { n: item.count, pct: item.pct });
-      head.append(l, r);
-
-      var track = document.createElement('div');
-      track.className = 'bar-row-track';
-      var fill = document.createElement('div');
-      fill.className = 'bar-row-fill';
-      fill.style.width = item.pct + '%';
-      fill.style.background = item.color;
-      track.appendChild(fill);
-
-      row.append(head, track);
-      distBox.appendChild(row);
-    });
+    // Distribution bars (shared animated bar component)
+    UI.renderMetricBars($('moodDistBars'), sortedMoods, { emptyMsg: I.t('mood.distEmpty') });
   }
 
   function renderMoodCalendar(app) {
@@ -13929,7 +14708,7 @@ svg.em-svg {
         return '<svg viewBox="0 0 28 28" aria-hidden="true">'
           + '<path d="M14 13 C9 8 4 10 6 14 C8 17 12 15 14 13 Z" fill="#E6A4B5" stroke="#C76D85" stroke-width="1"/>'
           + '<path d="M14 13 C19 8 24 10 22 14 C20 17 16 15 14 13 Z" fill="#E6A4B5" stroke="#C76D85" stroke-width="1"/>'
-          + '<path d="M14 13 L10 23 M14 13 L18 23" stroke="#C76D85" stroke-width="1.5" stroke-linecap="round"/>'
+          + '<path d="M14 13 L10 23 M14 13 L18 23" stroke="#C76D85" stroke-width="1.25" stroke-linecap="round"/>'
           + '<circle cx="14" cy="13" r="2" fill="#C76D85"/></svg>';
       case 'seal':
         return '<svg viewBox="0 0 28 28" aria-hidden="true">'
@@ -13989,10 +14768,10 @@ svg.em-svg {
     return '<svg viewBox="0 0 144 168" aria-hidden="true">'
       + '<rect x="50" y="14" width="44" height="13" rx="4" fill="#D5B08C" stroke="#9B7756" stroke-width="1.4"/>'
       + '<rect x="44" y="25" width="56" height="9" rx="4" fill="#EDE5DC" stroke="#BFB2A4" stroke-width="1.3"/>'
-      + '<path d="M48 34 L34 54 C30 60 30 68 30 76 V136 C30 148 40 156 52 156 H92 C104 156 114 148 114 136 V76 C114 68 114 60 110 54 L96 34 Z" fill="rgba(255,253,249,0.76)" stroke="#C2B3A6" stroke-width="1.8"/>'
+      + '<path d="M48 34 L34 54 C30 60 30 68 30 76 V136 C30 148 40 156 52 156 H92 C104 156 114 148 114 136 V76 C114 68 114 60 110 54 L96 34 Z" fill="rgba(255,253,249,0.76)" stroke="#C2B3A6" stroke-width="1.4"/>'
       + tokens
-      + '<path d="M40 62 Q38 100 40 138" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.65" fill="none"/>'
-      + '<path d="M44 33 H100" stroke="#C76D85" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M40 62 Q38 100 40 138" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.65" fill="none"/>'
+      + '<path d="M44 33 H100" stroke="#C76D85" stroke-width="1.6" stroke-linecap="round"/>'
       + '<path d="M72 33 C65 27 59 30 62 35 C65 38 70 36 72 33 C74 36 79 38 82 35 C85 30 79 27 72 33 Z" fill="#E6A4B5" stroke="#C76D85" stroke-width="1"/>'
       + '</svg>';
   }
@@ -15429,7 +16208,8 @@ svg.em-svg {
   var urgeFinishTimeout = null;
   var urgeLeft = 0;
   var urgeTotal = 10;
-  var RING_C = 276.46;
+  var RING_R = 44;
+  var RING_C = 2 * Math.PI * RING_R;
   var sessionLogIdx = -1;
 
   /* ---------- Day Sheet State ---------- */
@@ -15579,6 +16359,7 @@ svg.em-svg {
         moreBtn.classList.toggle('active', ['analytics', 'activities', 'mood', 'memories', 'comfort', 'greenhouse', 'settings'].indexOf(viewName) >= 0);
       }
 
+      UI.hideTooltip();
       closeMobileSheet();
       this.renderHeader();
       if (CNN.Views[viewName] && CNN.Views[viewName].render) {
@@ -15771,11 +16552,16 @@ svg.em-svg {
     $('noteCount').textContent = $('noteIn').value.length + '/200';
   }
 
-  function setRing(noAnim) {
+  function setRing(noAnim, exactFrac) {
     var p = $('prog');
+    var safeTotal = Math.max(1, Number(urgeTotal) || 1);
+    var ratio = typeof exactFrac === 'number'
+      ? Math.max(0, Math.min(1, exactFrac))
+      : Math.max(0, Math.min(1, urgeLeft / safeTotal));
     if (noAnim) p.style.transition = 'none';
-    p.style.strokeDashoffset = RING_C * (1 - urgeLeft / urgeTotal);
-    $('ringN').textContent = Math.max(urgeLeft, 0);
+    p.style.strokeDasharray = RING_C.toFixed(2);
+    p.style.strokeDashoffset = (RING_C * (1 - ratio)).toFixed(2);
+    $('ringN').textContent = Math.max(Math.ceil(urgeLeft), 0);
     if (noAnim) {
       void p.offsetWidth;
       p.style.transition = '';
@@ -15791,22 +16577,20 @@ svg.em-svg {
 
   function startUrgeCountdown() {
     clearUrgeTimers();
-    urgeTotal = app.state.urgeSec || 10;
+    urgeTotal = Math.max(1, Number(app.state.urgeSec) || 10);
     urgeLeft = urgeTotal;
     $('mT').textContent = I.t('urge.breatheTitle');
     $('ring').style.display = '';
     $('mBtns').style.display = 'none';
-    setRing(true);
+    setRing(true, 1);
 
-    Array.prototype.forEach.call($('urgeSeg').children, function (b) {
-      b.classList.toggle('on', Number(b.dataset.s) === urgeTotal);
-    });
+    UI.syncActiveButtons($('urgeSeg'), 's', urgeTotal);
 
     var startAt = Date.now();
     urgeInterval = setInterval(function () {
-      var elapsed = Math.floor((Date.now() - startAt) / 1000);
-      urgeLeft = Math.max(0, urgeTotal - elapsed);
-      setRing(false);
+      var elapsedSec = (Date.now() - startAt) / 1000;
+      urgeLeft = Math.max(0, urgeTotal - elapsedSec);
+      setRing(false, urgeLeft / urgeTotal);
       if (urgeLeft <= 0) {
         clearInterval(urgeInterval);
         urgeInterval = null;
@@ -15817,7 +16601,7 @@ svg.em-svg {
           $('mBtns').style.display = 'flex';
         }, 380);
       }
-    }, 250);
+    }, 200);
   }
 
   function closeUrgeModal() {
@@ -16072,6 +16856,7 @@ svg.em-svg {
     UI.initToast();
     UI.initConfirm();
     UI.initModalAccessibility();
+    UI.initTooltips();
 
     app.initMsSeen();
     A.evaluateAchievements(app.state);
@@ -16095,10 +16880,6 @@ svg.em-svg {
 
     checkGentleBrowserReminder();
     setInterval(checkGentleBrowserReminder, 60000);
-
-    if ('serviceWorker' in navigator && (global.location.protocol === 'https:' || global.location.hostname === 'localhost' || global.location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    }
   }
 
   CNN.App = app;
